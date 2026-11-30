@@ -23,7 +23,8 @@ export const profiles = [
         "title": "Helps found the Communist Party",
         "text": "Mao attended the party’s founding congress. His organizing work in Hunan gave him an early foothold in provincial politics.",
         "source": "PBS American Experience",
-        "url": "https://www.pbs.org/wgbh/americanexperience/features/china-mao/"
+        "url": "https://www.pbs.org/wgbh/americanexperience/features/china-mao/",
+        "age": 27
       },
       {
         "year": 1927,
@@ -31,7 +32,8 @@ export const profiles = [
         "title": "Retreats to Jinggangshan",
         "text": "After the Autumn Harvest Uprising failed, Mao and his remaining forces retreated to the Jinggang Mountains. There they built a rural base for the Communist movement.",
         "source": "Columbia University",
-        "url": "https://columbia.edu/cu/weai/exeas/asian-revolutions/leaders-mao-zedong.html"
+        "url": "https://columbia.edu/cu/weai/exeas/asian-revolutions/leaders-mao-zedong.html",
+        "age": 33
       },
       {
         "year": 1935,
@@ -39,7 +41,8 @@ export const profiles = [
         "title": "Gains ground on the Long March",
         "text": "At the Zunyi Conference, Mao gained a stronger voice in military decisions. The meeting marked an important step in his rise within the party.",
         "source": "The China Quarterly",
-        "url": "https://www.cambridge.org/core/journals/china-quarterly/article/abs/zunyi-conference-as-one-step-in-maos-rise-to-power-a-survey-of-historical-studies-of-the-chinese-communist-party/21CD8FB5BA16B3BD0BE8537463C4913C"
+        "url": "https://www.cambridge.org/core/journals/china-quarterly/article/abs/zunyi-conference-as-one-step-in-maos-rise-to-power-a-survey-of-historical-studies-of-the-chinese-communist-party/21CD8FB5BA16B3BD0BE8537463C4913C",
+        "age": 41
       },
       {
         "year": 1945,
@@ -47,7 +50,8 @@ export const profiles = [
         "title": "His ideas enter the party constitution",
         "text": "The Seventh Party Congress adopted Mao Zedong Thought as a guiding doctrine, placing Mao’s ideas at the center of party life.",
         "source": "Communist Party constitution, 1945",
-        "url": "https://www.commonprogram.science/documents/Constitution%20of%20the%20Communist%20Party%20of%20China%201945.pdf"
+        "url": "https://www.commonprogram.science/documents/Constitution%20of%20the%20Communist%20Party%20of%20China%201945.pdf",
+        "age": 51
       },
       {
         "year": 1949,
@@ -64,7 +68,8 @@ export const profiles = [
         "title": "Launches the Great Leap Forward",
         "text": "Mao pushed rapid industrialization and communal farming. Unrealistic targets and coercive policies helped turn the campaign into a catastrophic famine.",
         "source": "Columbia University",
-        "url": "https://columbia.edu/cu/weai/exeas/asian-revolutions/leaders-mao-zedong.html"
+        "url": "https://columbia.edu/cu/weai/exeas/asian-revolutions/leaders-mao-zedong.html",
+        "age": 64
       },
       {
         "year": 1962,
@@ -72,7 +77,8 @@ export const profiles = [
         "title": "Faces a reckoning over famine",
         "text": "At a conference of roughly 7,000 party officials, Liu Shaoqi challenged the policies of the Great Leap Forward. Other leaders gained room to direct the economic recovery.",
         "source": "Indiana University Press",
-        "url": "https://publish.iupress.indiana.edu/read/china-the-struggle-for-power-1917-1972/section/a6c63bd2-425d-4c7c-89af-fbd9353da660"
+        "url": "https://publish.iupress.indiana.edu/read/china-the-struggle-for-power-1917-1972/section/a6c63bd2-425d-4c7c-89af-fbd9353da660",
+        "age": 68
       },
       {
         "year": 1966,
@@ -80,7 +86,8 @@ export const profiles = [
         "title": "Launches the Cultural Revolution",
         "text": "Mao mobilized Red Guards against party officials and others he labeled enemies. His ability to overturn the party hierarchy came at the cost of widespread persecution and violence.",
         "source": "Columbia University",
-        "url": "https://afe.easia.columbia.edu/special/china_1950_prc_timeline.htm"
+        "url": "https://afe.easia.columbia.edu/special/china_1950_prc_timeline.htm",
+        "age": 72
       },
       {
         "year": 1971,
@@ -88,7 +95,8 @@ export const profiles = [
         "title": "Loses his designated successor",
         "text": "Lin Biao, named Mao’s successor in the party constitution, died in a plane crash. The succession plan collapsed.",
         "source": "Columbia University",
-        "url": "https://afe.easia.columbia.edu/special/china_1950_prc_timeline.htm"
+        "url": "https://afe.easia.columbia.edu/special/china_1950_prc_timeline.htm",
+        "age": 77
       },
       {
         "year": 1972,
@@ -136,7 +144,8 @@ export const profiles = [
         "title": "Joins the party in France",
         "text": "While living and working in France, Deng joined the Chinese Communist Party. His early political network took shape among Chinese students in Europe.",
         "source": "The China Quarterly",
-        "url": "https://www.cambridge.org/core/journals/china-quarterly/article/deng-xiaoping-the-years-in-france/E339F52CC26CD86183B354DB9FD02F49"
+        "url": "https://www.cambridge.org/core/journals/china-quarterly/article/deng-xiaoping-the-years-in-france/E339F52CC26CD86183B354DB9FD02F49",
+        "age": 19
       },
       {
         "year": 1956,
@@ -144,7 +153,8 @@ export const profiles = [
         "title": "Becomes party general secretary",
         "text": "Deng took charge of the party secretariat under Mao, giving him a central role in the organization’s work.",
         "source": "National Archives of Singapore",
-        "url": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/20101121002/factsheet_on_deng_xiaoping_marker_%28embargoed%29.pdf"
+        "url": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/20101121002/factsheet_on_deng_xiaoping_marker_%28embargoed%29.pdf",
+        "age": 52
       },
       {
         "year": 1966,
@@ -160,7 +170,8 @@ export const profiles = [
         "title": "Returns to national office",
         "text": "Deng returned to Beijing and resumed work as vice premier. The appointment brought him back into the national leadership.",
         "source": "The Washington Post",
-        "url": "https://www.washingtonpost.com/archive/politics/1997/02/20/chinas-last-emperor/5bf032d4-8714-4eb0-8ed6-a35e22bc9c84/"
+        "url": "https://www.washingtonpost.com/archive/politics/1997/02/20/chinas-last-emperor/5bf032d4-8714-4eb0-8ed6-a35e22bc9c84/",
+        "age": 68
       },
       {
         "year": 1976,
@@ -168,7 +179,8 @@ export const profiles = [
         "title": "Loses his posts again",
         "text": "After crowds in Beijing commemorated Premier Zhou Enlai, the leadership blamed Deng for the unrest and removed him from all official posts.",
         "source": "The Washington Post",
-        "url": "https://www.washingtonpost.com/archive/politics/1997/02/20/chinas-last-emperor/5bf032d4-8714-4eb0-8ed6-a35e22bc9c84/"
+        "url": "https://www.washingtonpost.com/archive/politics/1997/02/20/chinas-last-emperor/5bf032d4-8714-4eb0-8ed6-a35e22bc9c84/",
+        "age": 71
       },
       {
         "year": 1978,
@@ -176,7 +188,8 @@ export const profiles = [
         "title": "Sets economic reform in motion",
         "text": "Now China’s dominant leader, Deng backed a shift toward economic development and opening the country to foreign investment and trade.",
         "source": "National Archives of Singapore",
-        "url": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/20101121002/factsheet_on_deng_xiaoping_marker_%28embargoed%29.pdf"
+        "url": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/20101121002/factsheet_on_deng_xiaoping_marker_%28embargoed%29.pdf",
+        "age": 74
       },
       {
         "year": 1981,
@@ -184,7 +197,8 @@ export const profiles = [
         "title": "Takes the military chair",
         "text": "Deng became chairman of the party’s Central Military Commission. Command of the armed forces reinforced his authority over the reform program.",
         "source": "National Archives of Singapore",
-        "url": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/20101121002/factsheet_on_deng_xiaoping_marker_%28embargoed%29.pdf"
+        "url": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/20101121002/factsheet_on_deng_xiaoping_marker_%28embargoed%29.pdf",
+        "age": 76
       },
       {
         "year": 1984,
@@ -192,7 +206,8 @@ export const profiles = [
         "title": "Hong Kong agreement is signed",
         "text": "Under Deng’s leadership, Britain and China agreed that China would resume sovereignty over Hong Kong on July 1, 1997.",
         "source": "Hong Kong Constitutional and Mainland Affairs Bureau",
-        "url": "https://www.cmab.gov.hk/en/issues/jd2.htm"
+        "url": "https://www.cmab.gov.hk/en/issues/jd2.htm",
+        "age": 80
       },
       {
         "year": 1989,
@@ -200,7 +215,8 @@ export const profiles = [
         "title": "Backs military force in Beijing",
         "text": "Deng supported the use of troops against the protest movement. Soldiers killed civilians in Beijing on June 3 and 4.",
         "source": "U.S. Office of the Historian",
-        "url": "https://history.state.gov/milestones/1989-1992/tiananmen-square"
+        "url": "https://history.state.gov/milestones/1989-1992/tiananmen-square",
+        "age": 84
       },
       {
         "year": 1992,
@@ -208,7 +224,8 @@ export const profiles = [
         "title": "Revives reform on the Southern Tour",
         "text": "After retiring from his formal posts, Deng toured southern China and called for faster market reforms. Party policy shifted in the direction he urged.",
         "source": "The China Quarterly",
-        "url": "https://www.cambridge.org/core/journals/china-quarterly/article/identifying-chinas-long-1980s/0446BB58DB1093C34A3AA44773CA82BC"
+        "url": "https://www.cambridge.org/core/journals/china-quarterly/article/identifying-chinas-long-1980s/0446BB58DB1093C34A3AA44773CA82BC",
+        "age": 87
       },
       {
         "year": 1997,
@@ -368,7 +385,8 @@ export const profiles = [
         "title": "Enters the imperial court",
         "text": "Lady Yehe Nara joined the Xianfeng emperor’s household as a sixth-rank consort.",
         "source": "Smithsonian, Qing empresses timeline",
-        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf"
+        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf",
+        "age": 16
       },
       {
         "year": 1856,
@@ -376,7 +394,8 @@ export const profiles = [
         "title": "Gives birth to an heir",
         "text": "The birth of the emperor’s son raised her court rank. The boy would reign as the Tongzhi emperor.",
         "source": "Smithsonian, Qing empresses timeline",
-        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf"
+        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf",
+        "age": 20
       },
       {
         "year": 1861,
@@ -384,7 +403,8 @@ export const profiles = [
         "title": "Takes the regency",
         "text": "After Xianfeng’s death, Cixi and Ci’an allied with Prince Gong to displace the appointed regents and govern for the young emperor.",
         "source": "Smithsonian, Qing empresses timeline",
-        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf"
+        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf",
+        "age": 25
       },
       {
         "year": 1873,
@@ -392,7 +412,8 @@ export const profiles = [
         "title": "Tongzhi takes direct control",
         "text": "Her son came of age and assumed direct authority. Cixi retained influence through her alliances at court.",
         "source": "MIT Visualizing Cultures",
-        "url": "https://visualizingcultures.mit.edu/empress_dowager/cx_essay01.html"
+        "url": "https://visualizingcultures.mit.edu/empress_dowager/cx_essay01.html",
+        "age": 37
       },
       {
         "year": 1875,
@@ -400,7 +421,8 @@ export const profiles = [
         "title": "Chooses the next emperor",
         "text": "When Tongzhi died, Cixi chose her young nephew as the Guangxu emperor. The succession returned power to the regents.",
         "source": "Smithsonian, Qing empresses timeline",
-        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf"
+        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf",
+        "age": 39
       },
       {
         "year": 1881,
@@ -408,7 +430,8 @@ export const profiles = [
         "title": "Becomes sole regent",
         "text": "The death of Empress Dowager Ci’an left Cixi as sole regent for Guangxu.",
         "source": "Smithsonian, Qing empresses timeline",
-        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf"
+        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf",
+        "age": 45
       },
       {
         "year": 1889,
@@ -416,7 +439,8 @@ export const profiles = [
         "title": "Yields formal power to Guangxu",
         "text": "Guangxu came of age and Cixi formally withdrew. Her connections at court continued to give her a voice in government.",
         "source": "National Geographic History",
-        "url": "https://www.nationalgeographic.com/history/history-magazine/article/profiles-china-empress-dowager-cixi-emperor-guangxu"
+        "url": "https://www.nationalgeographic.com/history/history-magazine/article/profiles-china-empress-dowager-cixi-emperor-guangxu",
+        "age": 53
       },
       {
         "year": 1898,
@@ -424,7 +448,8 @@ export const profiles = [
         "title": "Retakes direct control",
         "text": "Cixi halted Guangxu’s Hundred Days’ Reform and confined him to the palace. She resumed direct rule at court.",
         "source": "Smithsonian, Qing empresses timeline",
-        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf"
+        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf",
+        "age": 62
       },
       {
         "year": 1900,
@@ -432,7 +457,8 @@ export const profiles = [
         "title": "Flees the capital",
         "text": "Cixi backed the Boxers. An eight-nation army entered Beijing, and the Qing court fled to Xi’an.",
         "source": "Smithsonian, Qing empresses timeline",
-        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf"
+        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf",
+        "age": 64
       },
       {
         "year": 1902,
@@ -440,7 +466,8 @@ export const profiles = [
         "title": "Returns to Beijing",
         "text": "Back in the capital, Cixi oversaw reforms in education, government and law.",
         "source": "Smithsonian, Qing empresses timeline",
-        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf"
+        "url": "https://asia-archive.si.edu/wp-content/uploads/2019/02/Timeline-Qing-Empresses.pdf",
+        "age": 66
       },
       {
         "year": 1908,
@@ -672,7 +699,8 @@ export const profiles = [
         "title": "Publishes his autobiography",
         "text": "His account of the imperial court, Manchukuo and captivity reached readers while he lived as a citizen of the People’s Republic.",
         "source": "China Culture",
-        "url": "https://en.chinaculture.org/focus/focus/2014SF/content_505444.htm"
+        "url": "https://en.chinaculture.org/focus/focus/2014SF/content_505444.htm",
+        "age": 58
       },
       {
         "year": 1967,
@@ -711,7 +739,8 @@ export const profiles = [
         "title": "Joins the Communist Party",
         "text": "As a teenager, Zhao became a party member during the war with Japan.",
         "source": "TIME",
-        "url": "https://content.time.com/time/subscriber/article/0%2C33009%2C1018129%2C00.html"
+        "url": "https://content.time.com/time/subscriber/article/0%2C33009%2C1018129%2C00.html",
+        "age": 18
       },
       {
         "year": 1957,
@@ -727,7 +756,8 @@ export const profiles = [
         "title": "Purged during the Cultural Revolution",
         "text": "Zhao’s association with critics of Mao’s economic policies made him a target. He lost his position in the party.",
         "source": "Cambridge University Press",
-        "url": "https://www.cambridge.org/core/books/chinese-communist-party/1980s/06D8418905886D7A5579A72C393F6950"
+        "url": "https://www.cambridge.org/core/books/chinese-communist-party/1980s/06D8418905886D7A5579A72C393F6950",
+        "age": 47
       },
       {
         "year": 1971,
@@ -735,7 +765,8 @@ export const profiles = [
         "title": "Returns to politics",
         "text": "Premier Zhou Enlai helped rehabilitate Zhao, allowing him to resume a provincial career.",
         "source": "Cambridge University Press",
-        "url": "https://www.cambridge.org/core/books/chinese-communist-party/1980s/06D8418905886D7A5579A72C393F6950"
+        "url": "https://www.cambridge.org/core/books/chinese-communist-party/1980s/06D8418905886D7A5579A72C393F6950",
+        "age": 51
       },
       {
         "year": 1975,
@@ -751,7 +782,8 @@ export const profiles = [
         "title": "Becomes premier",
         "text": "As head of government, Zhao brought experience from Guangdong and Sichuan to the national economic reform program.",
         "source": "ChinaFile / Asia Society",
-        "url": "https://www.chinafile.com/viewpoint/zhao-ziyangs-legacy"
+        "url": "https://www.chinafile.com/viewpoint/zhao-ziyangs-legacy",
+        "age": 60
       },
       {
         "year": 1987,
@@ -759,7 +791,8 @@ export const profiles = [
         "title": "Becomes party general secretary",
         "text": "Zhao succeeded Hu Yaobang at the top of the Communist Party and pursued political reform alongside economic change.",
         "source": "Los Angeles Times",
-        "url": "https://www.latimes.com/archives/la-xpm-2005-jan-17-me-zhao17-story.html"
+        "url": "https://www.latimes.com/archives/la-xpm-2005-jan-17-me-zhao17-story.html",
+        "age": 68
       },
       {
         "year": 1989,
@@ -815,7 +848,8 @@ export const profiles = [
         "title": "Leads the electronics ministry",
         "text": "Jiang became minister of the electronics industry after a career managing factories and industrial agencies.",
         "source": "State Council of China",
-        "url": "https://english.www.gov.cn/news/topnews/202212/02/content_WS6389d626c6d0a757729e3f58.html"
+        "url": "https://english.www.gov.cn/news/topnews/202212/02/content_WS6389d626c6d0a757729e3f58.html",
+        "age": 56
       },
       {
         "year": 1985,
@@ -823,7 +857,8 @@ export const profiles = [
         "title": "Becomes mayor of Shanghai",
         "text": "The Shanghai appointment put Jiang in charge of one of China’s largest industrial cities.",
         "source": "State Council of China",
-        "url": "https://english.www.gov.cn/news/topnews/202212/02/content_WS6389d626c6d0a757729e3f58.html"
+        "url": "https://english.www.gov.cn/news/topnews/202212/02/content_WS6389d626c6d0a757729e3f58.html",
+        "age": 58
       },
       {
         "year": 1987,
@@ -831,7 +866,8 @@ export const profiles = [
         "title": "Joins the Politburo",
         "text": "Jiang became Shanghai’s party secretary and joined the national Politburo, bringing him closer to the center of power.",
         "source": "State Council of China",
-        "url": "https://english.www.gov.cn/news/topnews/202211/30/content_WS63871e46c6d0a757729e3dc1.html"
+        "url": "https://english.www.gov.cn/news/topnews/202211/30/content_WS63871e46c6d0a757729e3dc1.html",
+        "age": 61
       },
       {
         "year": 1989,
@@ -839,7 +875,8 @@ export const profiles = [
         "title": "Becomes national party chief",
         "text": "After the military crackdown in Beijing and Zhao Ziyang’s removal, Deng Xiaoping backed Jiang to lead the Communist Party.",
         "source": "Council on Foreign Relations",
-        "url": "https://www.cfr.org/articles/jiang-zemin-put-chinas-economic-opening-practice"
+        "url": "https://www.cfr.org/articles/jiang-zemin-put-chinas-economic-opening-practice",
+        "age": 62
       },
       {
         "year": 1993,
@@ -847,7 +884,8 @@ export const profiles = [
         "title": "Assumes the presidency",
         "text": "Jiang added the state presidency to his positions as party general secretary and chairman of the party’s military commission.",
         "source": "Council on Foreign Relations",
-        "url": "https://www.cfr.org/articles/jiang-zemin-put-chinas-economic-opening-practice"
+        "url": "https://www.cfr.org/articles/jiang-zemin-put-chinas-economic-opening-practice",
+        "age": 66
       },
       {
         "year": 1997,
@@ -855,7 +893,8 @@ export const profiles = [
         "title": "Oversees Hong Kong’s handover",
         "text": "Following Deng Xiaoping’s death, Jiang represented China at the ceremony ending British rule in Hong Kong.",
         "source": "Council on Foreign Relations",
-        "url": "https://www.cfr.org/articles/jiang-zemin-put-chinas-economic-opening-practice"
+        "url": "https://www.cfr.org/articles/jiang-zemin-put-chinas-economic-opening-practice",
+        "age": 70
       },
       {
         "year": 1999,
@@ -863,7 +902,8 @@ export const profiles = [
         "title": "Government bans Falun Gong",
         "text": "Jiang’s government outlawed the spiritual movement in July. Practitioners faced detention and a nationwide campaign of repression.",
         "source": "Human Rights Watch",
-        "url": "https://www.hrw.org/report/2002/02/07/dangerous-meditation/chinas-campaign-against-falungong"
+        "url": "https://www.hrw.org/report/2002/02/07/dangerous-meditation/chinas-campaign-against-falungong",
+        "age": 72
       },
       {
         "year": 2001,
@@ -880,7 +920,8 @@ export const profiles = [
         "title": "Hands over the military chair",
         "text": "Two years after giving up the party leadership, Jiang stepped down as chairman of the party’s Central Military Commission.",
         "source": "State Council of China",
-        "url": "https://english.www.gov.cn/news/topnews/202212/02/content_WS6389d626c6d0a757729e3f58.html"
+        "url": "https://english.www.gov.cn/news/topnews/202212/02/content_WS6389d626c6d0a757729e3f58.html",
+        "age": 78
       },
       {
         "year": 2022,
@@ -919,7 +960,8 @@ export const profiles = [
         "title": "Studies law at Peking University",
         "text": "Li entered Peking University after working in rural Anhui. He became a student leader and later studied economics.",
         "source": "State Council of China",
-        "url": "https://english.www.gov.cn/premier/2014/08/23/content_281474982979384.htm"
+        "url": "https://english.www.gov.cn/premier/2014/08/23/content_281474982979384.htm",
+        "age": 22
       },
       {
         "year": 1993,
@@ -927,7 +969,8 @@ export const profiles = [
         "title": "Leads the Communist Youth League",
         "text": "Li rose to first secretary of the national Youth League, an organization that had shaped his career since university.",
         "source": "State Council of China",
-        "url": "https://english.www.gov.cn/premier/2014/08/23/content_281474982979384.htm"
+        "url": "https://english.www.gov.cn/premier/2014/08/23/content_281474982979384.htm",
+        "age": 37
       },
       {
         "year": 1999,
@@ -935,7 +978,8 @@ export const profiles = [
         "title": "Becomes governor of Henan",
         "text": "After serving as acting governor, Li became governor of Henan. It was his first provincial governorship.",
         "source": "State Council of China",
-        "url": "https://english.www.gov.cn/premier/2014/08/23/content_281474982979384.htm"
+        "url": "https://english.www.gov.cn/premier/2014/08/23/content_281474982979384.htm",
+        "age": 43
       },
       {
         "year": 2004,
@@ -943,7 +987,8 @@ export const profiles = [
         "title": "Takes charge in Liaoning",
         "text": "Li moved to the industrial northeast as party secretary of Liaoning province.",
         "source": "Brookings Institution",
-        "url": "https://www.brookings.edu/articles/chinas-new-top-government-leaders/"
+        "url": "https://www.brookings.edu/articles/chinas-new-top-government-leaders/",
+        "age": 49
       },
       {
         "year": 2007,
@@ -951,7 +996,8 @@ export const profiles = [
         "title": "Joins the top party committee",
         "text": "Li entered the Politburo Standing Committee, the Communist Party’s most senior leadership body.",
         "source": "Brookings Institution",
-        "url": "https://www.brookings.edu/articles/chinas-new-top-government-leaders/"
+        "url": "https://www.brookings.edu/articles/chinas-new-top-government-leaders/",
+        "age": 52
       },
       {
         "year": 2008,
@@ -959,7 +1005,8 @@ export const profiles = [
         "title": "Becomes executive vice premier",
         "text": "Li became the State Council’s most senior vice premier, five years before taking office as premier.",
         "source": "Brookings Institution",
-        "url": "https://www.brookings.edu/articles/chinas-new-top-government-leaders/"
+        "url": "https://www.brookings.edu/articles/chinas-new-top-government-leaders/",
+        "age": 52
       },
       {
         "year": 2013,
@@ -976,7 +1023,8 @@ export const profiles = [
         "title": "Draws attention to low incomes",
         "text": "At a May press conference, Li said about 600 million people had average monthly incomes of around 1,000 yuan. He pointed out how little that would cover in rent.",
         "source": "State Council of China",
-        "url": "https://english.www.gov.cn/premier/news/202005/29/content_WS5ed12604c6d0b3f0e94990b1.html"
+        "url": "https://english.www.gov.cn/premier/news/202005/29/content_WS5ed12604c6d0b3f0e94990b1.html",
+        "age": 64
       },
       {
         "year": 2022,
@@ -984,7 +1032,8 @@ export const profiles = [
         "title": "Leaves the Standing Committee",
         "text": "At the party congress, Li lost his seat on the top leadership body as Xi Jinping secured another term. Li stayed on briefly as premier.",
         "source": "Associated Press",
-        "url": "https://apnews.com/article/537e0dbbc2a4023915cb428f44540468"
+        "url": "https://apnews.com/article/537e0dbbc2a4023915cb428f44540468",
+        "age": 67
       },
       {
         "year": 2023,
