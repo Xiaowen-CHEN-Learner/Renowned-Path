@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b24">
+  <meta name="description" content="Explore the turning points in the lives of political leaders, investors and athletes through source-linked interactive charts.">
+  <title>Renowned Path — A biographical atlas</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a href="#trajectory-heading" class="skip">Skip to the chart</a>
+  <header class="masthead">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="Renowned Path home"><img src="./mark.svg" width="36" height="36" alt="">Renowned Path</a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" id="explorer-link" href="#explorer">Explorer</a>
+        <a class="nav-link" id="collection-link" href="#collection">Collection</a>
+        <button class="nav-link method-button">Methodology</button>
+      </nav>
+      <button class="find-btn" id="find-open"><i data-icon="search"></i><span>Find a figure</span><kbd>/</kbd></button>
+    </div>
+  </header>
+  <main class="wrap" id="explorer">
+    <noscript><p>Enable JavaScript to explore the charts and their source-linked milestones.</p></noscript>
+    <section class="hero" aria-labelledby="profile-name">
+      <div class="engraving" aria-hidden="true"></div>
+      <div class="hero-art"><img id="hero-portrait" src="./assets/mao-zedong.webp" alt=""></div>
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="short-line"></span><span>Figure explorer</span><span class="kicker-slash">/</span><span id="category">Politics</span></div>
+        <h1 id="profile-name">Mao Zedong</h1>
+        <div class="hero-meta"><span><i data-icon="calendar"></i><span id="lifespan">1893 – 1976</span></span><b></b><span><i data-icon="pin"></i><span id="place">China</span></span></div>
+        <p id="profile-summary">From a farming village in Hunan, Mao rose to lead the revolution that established the People’s Republic of China.</p>
+      </div>
+    </section>
+
+    <div class="analysis-grid" id="chart-section">
+      <section class="panel chart-panel" aria-labelledby="trajectory-heading">
+        <div class="chart-head">
+          <div><div class="eyebrow"><span class="ink-dot"></span>Interactive chart</div><h2 id="trajectory-heading" tabindex="-1">Life trajectory</h2></div>
+          <div class="segmented" aria-label="Horizontal axis"><button id="mode-year" aria-pressed="true">Year</button><button id="mode-age" aria-pressed="false">Age</button></div>
+        </div>
+        <div class="chart-legend"><span class="line-swatch"></span><span id="metric">Political influence</span><span class="legend-divider">/</span><span class="index-unit">Editorial index 0–100</span></div>
+        <svg id="trajectory" aria-label="Interactive life trajectory" width="100%" height="244"></svg>
+        <div class="chart-foot"><span><i data-icon="pointer"></i>Select a point to explore its milestone.</span><button class="info-btn method-button" aria-label="How the index works"><i data-icon="info"></i> <span>About the index</span></button></div>
+      </section>
+      <aside class="panel event-panel" aria-labelledby="event-title">
+        <div class="event-top"><div class="eyebrow"><i data-icon="bookmark"></i>Selected milestone</div><div class="steppers"><button id="prev" aria-label="Previous milestone"><i data-icon="chevron-left"></i></button><button id="next" aria-label="Next milestone"><i data-icon="chevron-right"></i></button></div></div>
+        <div id="event-copy" aria-live="polite" aria-atomic="true">
+          <div class="event-numbers"><span id="event-year"></span><span id="event-score"></span></div>
+          <h3 id="event-title"></h3><p id="event-text"></p>
+        </div>
+        <a id="event-source" class="source" target="_blank" rel="noopener noreferrer"><i data-icon="book"></i><span></span><i data-icon="external"></i></a>
+      </aside>
+    </div>
+
+    <details class="timeline" id="timeline">
+      <summary><span class="timeline-title"><i data-icon="timeline"></i>Milestone timeline</span><span class="timeline-tail"><span id="timeline-count"></span><i data-icon="chevron-down"></i></span></summary>
+      <ol id="timeline-list"></ol>
+    </details>
+
+    <section id="collection" aria-labelledby="collection-heading">
+      <div class="collection-head"><div><div class="eyebrow"><span class="short-line"></span>The archive</div><h2 id="collection-heading">Explore the collection</h2></div><div class="filters" id="filters" aria-label="Filter figures by field"></div></div>
+      <div id="collection-grid" class="collection-grid"></div>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><span class="footer-brand"><img src="./mark.svg" width="25" height="25" alt="">Renowned Path</span><span>A biographical atlas</span><button class="method-button">Methodology &amp; credits</button></div></footer>
+
+  <dialog id="find-dialog" aria-labelledby="find-title" class="dialog">
+    <div class="dialog-top"><div><div class="eyebrow"><span class="short-line"></span>The collection</div><h2 id="find-title">Find a figure</h2></div><button class="close" aria-label="Close figure search" data-close><i data-icon="x"></i></button></div>
+    <label class="search-field"><i data-icon="search"></i><input id="query" type="search" autocomplete="off" placeholder="Search by name, role or field" aria-label="Search by name, role or field"></label>
+    <div id="match-count" class="sr-only" aria-live="polite"></div><div id="matches"></div>
+  </dialog>
+  <dialog id="method-dialog" aria-labelledby="method-title" class="dialog method-dialog">
+    <div class="dialog-top"><div><div class="eyebrow"><span class="short-line"></span>Methodology</div><h2 id="method-title">Reading a life path</h2></div><button class="close" aria-label="Close methodology" data-close><i data-icon="x"></i></button></div>
+    <p>Each dot pairs a documented event with an editorial estimate of the figure’s standing in their field at the time. Select a dot to read the account and open its source.</p>
+    <dl><dt>0 · Birth and death</dt><dd>The endpoints mark the boundaries of a lifetime. The final zero closes the chart even when a person’s influence continued after death.</dd><dt>100 · A personal peak</dt><dd>Each profile has its own scale. Editors choose a peak and place other milestones relative to it. A score of 100 for one person can mean something quite different for another.</dd><dt>Between milestones</dt><dd>Straight lines connect the dated events. Their slopes show the direction of the editorial change. The chart supplies no independent estimate for the intervening years.</dd></dl>
+    <p id="method-profile"></p>
+    <p><strong>Year and age.</strong> The age view uses the person’s age at the event when the date is known. For events dated only to a year, the label shows both possible ages and the point sits midway between them.</p>
+    <p><strong>Sources and portraits.</strong> Each milestone links to a historical or biographical source. The scores are editorial judgments. The engraved portraits are AI-generated illustrations.</p>
+  </dialog>
+</body>
+</html>
