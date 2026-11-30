@@ -242,3 +242,46 @@ body.quarter-mode .timeline li>button,.timeline .annual-row {grid-template-colum
   .archive-field select {max-width:100%;min-height:38px;font-size:.9rem;}
   .card-portrait {width:80px;min-width:80px;max-width:80px;height:92px;}
 }
+
+.annual-controls, .year-jumps, .annual-select {display:flex; align-items:center; flex-wrap:wrap;}
+.annual-controls {justify-content:space-between; gap:8px 12px; margin:17px 0 0; border-top:1px solid #e2e6db; padding-top:13px;}
+.annual-select {gap:8px; font-size:.875rem; color:#46584c;}
+.annual-select select {appearance:none; color:var(--ink); font:inherit; min-height:36px; border:1px solid #c4cfbe; border-radius:4px; padding:6px 27px 6px 9px; cursor:pointer; background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%233c5649' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 9px center;}
+.year-jumps {gap:5px;}
+.year-jumps button, .annual-quarter-link {font-size:.875rem; color:#354f3d; border:1px solid #cbd5c5; border-radius:4px; min-height:34px; padding:4px 9px; background:#f7f8f2;}
+.year-jumps button:hover:not(:disabled), .annual-quarter-link:hover {background:#e7eee2;}
+.year-mode .event-panel {position:relative;}
+#annual-stories {padding:0 1px 15px; overflow-wrap:anywhere;}
+#annual-stories:focus-visible, .annual-select select:focus-visible {outline:2px solid var(--copper); outline-offset:1px;}
+.annual-intro {flex-direction:row; align-items:baseline; flex-wrap:wrap; gap:6px 12px; margin:13px 0;}
+.annual-intro .quarter-range, .annual-story .story-meta, .annual-story .quarter-source, .annual-context .quarter-source {font-size:.875rem;}
+.annual-group {border-top:1px solid #cbd5c4; padding-top:8px;}
+.annual-group-head {display:flex; align-items:center; gap:6px; margin-bottom:4px;}
+.annual-group-head .context-label {font-size:.81rem;}
+.annual-quarter-link {min-height:28px; padding:2px 7px; background:#e8eee0; font-size:.875rem;}
+.annual-group .annual-story:first-of-type {border-top:0;}
+.annual-story {padding:5px 0 13px;}
+.annual-story.linked-story {border-inline-start:3px solid var(--copper); padding-inline-start:9px;}
+.event-panel .annual-story p, .event-panel .annual-context p {font-size:1rem; line-height:1.48;}
+#decade-tools {padding:12px 20px 8px;}
+.timeline .decade-year {grid-template-columns:68px minmax(0,1fr); align-items:baseline; padding:12px 10px; border-radius:3px;}
+.decade-year .year {font-size:1.05rem;}
+.decade-stories {display:grid; gap:5px;}
+.decade-entry {display:grid; grid-template-columns:5.8rem minmax(0,1fr); gap:8px; align-items:baseline; line-height:1.4;}
+.decade-date {font:.875rem var(--mono); color:#566858;}
+.decade-title {font-size:1rem;}
+.decade-empty {padding:13px 8px; color:var(--muted); font-size:.94rem;}
+@media(min-width:721px){
+  .year-mode #annual-stories {position:absolute; top:60px; bottom:5px; left:clamp(18px,1.9vw,30px); right:10px; padding-right:13px; overflow-y:auto; scrollbar-gutter:stable; scrollbar-color:#b9c5b4 transparent;}
+}
+@media(max-width:720px){
+  .year-mode .event-panel {padding-bottom:4px;}
+}
+@media(max-width:500px){
+  .annual-controls {align-items:flex-start; gap:9px;}
+  .year-jumps {gap:4px;}
+  .timeline .decade-year {grid-template-columns:44px minmax(0,1fr); gap:8px; padding:10px 5px;}
+  .decade-entry {grid-template-columns:4.35rem minmax(0,1fr); gap:4px;}
+  .year-mode .timeline ol {padding-inline:10px;}
+  #decade-tools {padding-inline:14px;}
+}

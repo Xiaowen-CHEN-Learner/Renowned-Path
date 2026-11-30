@@ -1,6 +1,6 @@
 # Renowned Path
 
-An interactive biographical atlas of 108 people in science, medicine, technology, public life, literature, arts, business and sport. Select a milestone to see its date, editorial score, historical context and source. The default Quarter view lets readers explore every calendar quarter from birth through death. Switch to Year or Age for the original lifetime overview. Each view supports bookmarks.
+An interactive biographical atlas of 108 people in science, medicine, technology, public life, literature, arts, business and sport. The chart opens in Year. Select any calendar year to read its documented events, dates, sources and relevant period context. A decade timeline lists events in chronological groups. Open a quarter from a year’s event list or switch to Age to explore the original milestones. Each view supports bookmarks.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ The four modules in `catalog/` contain the expanded collection. Each record has 
 
 Quarterly charts show the latest scored event in each quarter. Dashed segments carry forward the last dated score. A year-level score interrupts the carry until the collection has another dated score. The birth boundary applies to its own quarter. Year-only milestones stay in the annual record and are labeled in the quarterly reader. A quarter without a dated entry displays relevant period context or earlier and later documented events.
 
-Birth and death both score zero. A personal peak scores 100. Intermediate scores express an editorial interpretation of the chosen metric. The Year and Age overviews connect the original milestones with straight segments.
+Birth and death both score zero. A personal peak scores 100. Intermediate scores express an editorial interpretation of the chosen metric. The Year chart connects all documented event scores, including multiple scores in a calendar year. A separate row of diamonds marks years with events. An event can appear without an editorial score. The Age chart connects the original milestones.
 
 ## Portraits and birthplaces
 
@@ -28,4 +28,4 @@ Each profile has a local WebP in `assets/portraits/`. The same image appears in 
 
 ## Navigation
 
-Use Find a figure or press `/` to search by name, role, field or birthplace. Choose a year and a quarter, or jump directly to the previous or next documented quarter. Focus the chart and press the arrow keys to step in the current view. Home and End visit the endpoints. The collection combines search with field and birth-country filters. Locations use present-day countries. Profiles display the town or region when documented and link to a biographical source. Search accepts unaccented spellings, and selected profiles include pen names, birth names and common abbreviations. Wilbur and Orville Wright have individual timelines.
+Use Find a figure or press `/` to search by name, role, field or birthplace. Choose any year or jump to an earlier or later documented year. Use the decade selector to scan event titles and dates. In Quarter, choose a year and quarter or jump to the previous or next documented quarter. Focus the chart and press the arrow keys to step in the current view. Home and End visit the endpoints. The collection combines search with field and birth-country filters. Locations use present-day countries. Profiles display the town or region when documented and link to a biographical source. Search accepts unaccented spellings, and selected profiles include pen names, birth names and common abbreviations. Wilbur and Orville Wright have individual timelines.

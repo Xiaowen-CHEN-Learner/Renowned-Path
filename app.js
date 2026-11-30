@@ -4,6 +4,9 @@ import { drawTrajectory } from "./chart.js";
 import { quarterHistory, preferredQuarter, clampQuarter, makeQuarter, numberOfQuarter, yearOfQuarter } from "./quarters.js";
 import { drawQuarterChart } from "./quarter-chart.js";
 import { setupYearOptions, showQuarter, makeQuarterTimeline } from "./quarter-reader.js";
+import { annualHistory, showYear } from "./year-reader.js";
+import { drawYearChart } from "./year-chart.js";
+import { setupYearTimeline, updateYearTimeline } from "./year-timeline.js";
 
 const $ = (id) => document.getElementById(id);
 const iconPaths = {
@@ -48,7 +51,8 @@ const measures = {
   "Career standing": "Bryant’s index tracks his standing as a player in professional basketball. Championships, leadership, individual honors and injury shape the selected milestones."
 };
 
-let person, quarterData, currentQuarter, overviewOrigin, selected = 0, mode = "quarter";
+let person, quarterData, annualData, documentedYears, currentQuarter, currentYear;
+let selected = 0, mode = "year", linkedMilestone = false;
 const chart = $("trajectory");
 function openDialog(dialog) {
   document.body.style.overflow = "hidden";
@@ -93,12 +97,12 @@ function updateUrl(push = false) {
   const url = new URL(window.location.href);
   url.searchParams.set("figure", person.id);
   const quarterly = mode === "quarter";
-  url.searchParams.set("year", quarterly ? yearOfQuarter(currentQuarter) : person.events[selected].year);
+  url.searchParams.set("year", mode === "age" ? person.events[selected].year : currentYear);
   if (quarterly) url.searchParams.set("quarter", numberOfQuarter(currentQuarter));
   else url.searchParams.delete("quarter");
   if (mode === "age") url.searchParams.set("axis", "age");
   else url.searchParams.delete("axis");
-  if (!quarterly && person.events.filter(e=>e.year===person.events[selected].year).length>1) url.searchParams.set("milestone",selected+1);
+  if ((mode === "age" || linkedMilestone && mode === "year") && person.events.filter(e=>e.year===person.events[selected].year).length>1) url.searchParams.set("milestone",selected+1);
   else url.searchParams.delete("milestone");
   url.hash = "";
   if (push && url.href !== location.href) history.pushState(null, "", url);
@@ -107,27 +111,99 @@ function updateUrl(push = false) {
 function paintChart() {
   if (!person) return;
   if (mode === "quarter") drawQuarterChart(chart, person, quarterData, currentQuarter, pickQuarter);
+  else if (mode === "year") drawYearChart(chart, person, annualData, currentYear, pickYear);
   else drawTrajectory(chart, person, selected, mode, pickEvent);
+}
+function nearestMilestone(year) {
+  return person.events.reduce((best, event, i) =>
+    Math.abs(event.year - year) < Math.abs(person.events[best].year - year) ? i : best, 0);
+}
+function matchesMilestone(milestone, record) {
+  if (milestone.title === record.title) return true;
+  if (milestone.score !== record.score) return false;
+  if (milestone.date) return milestone.date === record.date;
+  // A source can refine both the title and the date of an older year-only record.
+  const sameScore = event => event.score === milestone.score;
+  return annualData.get(milestone.year).events.filter(sameScore).length === 1 &&
+    person.events.filter(event => event.year === milestone.year && sameScore(event)).length === 1;
+}
+function selectQuarter(key) {
+  currentQuarter = clampQuarter(quarterData, key);
+  currentYear = yearOfQuarter(currentQuarter);
+  const events = quarterData.byQuarter.get(currentQuarter) || [];
+  const exact = person.events.findLastIndex(e => e.year === currentYear &&
+    events.some(r => matchesMilestone(e,r)));
+  selected = exact < 0 ? nearestMilestone(currentYear) : exact;
+  linkedMilestone = false;
 }
 function pickQuarter(key) {
   if (!Number.isInteger(key)) return;
-  currentQuarter = clampQuarter(quarterData, key);
+  selectQuarter(key);
+  showEvent();
+  updateUrl();
+}
+function pickYear(year) {
+  if (!annualData.has(year)) return;
+  if (year !== currentYear) {
+    currentYear = year;
+    currentQuarter = preferredQuarter(person, quarterData, year);
+    selected = nearestMilestone(year);
+  }
+  linkedMilestone = false;
   showEvent();
   updateUrl();
 }
 function setLayout() {
   const quarterly = mode === "quarter";
+  const annual = mode === "year";
   document.body.classList.toggle("quarter-mode",quarterly);
+  document.body.classList.toggle("year-mode",annual);
   for (const id of ["quarter-controls","quarter-key","quarter-stories","quarter-jumps"]) $(id).hidden = !quarterly;
-  for (const id of ["event-copy","event-source"]) $(id).hidden = quarterly;
-  $("detail-label").textContent = quarterly ? "Quarter in focus" : "Selected milestone";
-  $("quarter-stories").parentElement.setAttribute("aria-labelledby",quarterly?"quarter-title":"event-title");
-  $("chart-prompt").textContent = quarterly ? "Select a quarter to read its history." : "Select a point to explore its milestone.";
-  $("prev").setAttribute("aria-label",quarterly?"Previous quarter":"Previous milestone");
-  $("next").setAttribute("aria-label",quarterly?"Next quarter":"Next milestone");
+  for (const id of ["annual-controls","annual-key","annual-stories","decade-tools"]) $(id).hidden = !annual;
+  for (const id of ["event-copy","event-source"]) $(id).hidden = mode !== "age";
+  $("detail-label").textContent = annual ? "Year in focus" : quarterly ? "Quarter in focus" : "Selected milestone";
+  $("quarter-stories").parentElement.setAttribute("aria-labelledby",annual ? "annual-title" : quarterly ? "quarter-title" : "event-title");
+  $("chart-prompt").textContent = annual ? "Select any year to read its history." : quarterly ? "Select a quarter to read its history." : "Select a point to explore its milestone.";
+  const unit = annual ? "year" : quarterly ? "quarter" : "milestone";
+  $("prev").setAttribute("aria-label", "Previous " + unit);
+  $("next").setAttribute("aria-label", "Next " + unit);
   for (const option of ["quarter","year","age"]) $("mode-"+option).setAttribute("aria-pressed", String(mode===option));
 }
 function showEvent() {
+  if (mode === "year") {
+    const record = annualData.get(currentYear);
+    const panel = $("annual-stories");
+    showYear(panel, record, key => {
+      selectQuarter(key);
+      switchView("quarter");
+      $("mode-quarter").focus({preventScroll:true});
+    });
+    panel.scrollTop = 0;
+    if (linkedMilestone) {
+      const milestone = person.events[selected];
+      const index = record.events.findIndex(e => matchesMilestone(milestone,e));
+      const article = panel.querySelectorAll(".annual-story")[index];
+      if (article) {
+        article.classList.add("linked-story");
+        if (panel.scrollHeight > panel.clientHeight) panel.scrollTop = article.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+      }
+    }
+    $("annual-year").value = String(currentYear);
+    $("prev").disabled = currentYear === yearOfQuarter(quarterData.first);
+    $("next").disabled = currentYear === yearOfQuarter(quarterData.last);
+    const last = documentedYears.findLast(y => y < currentYear);
+    const next = documentedYears.find(y => y > currentYear);
+    for (const [id, dest, label] of [["prior-year",last,"Earlier"],["following-year",next,"Later"]]) {
+      const button = $(id);
+      button.disabled = dest === undefined;
+      button.textContent = dest === undefined ? label : label + " · " + dest;
+      button.setAttribute("aria-label",label + " documented year" + (dest === undefined ? "" : ", " + dest));
+      button.onclick = () => pickYear(dest);
+    }
+    updateYearTimeline(currentYear);
+    paintChart();
+    return;
+  }
   if(mode === "quarter") {
     showQuarter(quarterData,currentQuarter,pickQuarter);
     $("timeline-list").querySelectorAll("button").forEach(btn=>btn.setAttribute("aria-current",String(Number(btn.dataset.period)===currentQuarter)));
@@ -152,12 +228,15 @@ function showEvent() {
 }
 function pickEvent(index) {
   if (!Number.isInteger(index) || index < 0 || index >= person.events.length) return;
-  if(index!==selected) overviewOrigin=undefined;
   selected = index;
+  currentYear = person.events[index].year;
+  currentQuarter = preferredQuarter(person,quarterData,currentYear,person.events[index]);
+  linkedMilestone = true;
   showEvent();
   updateUrl();
 }
 function buildTimeline() {
+  if(mode==="year"){ setupYearTimeline(annualData,currentYear,pickYear); return; }
   if(mode==="quarter"){ makeQuarterTimeline(quarterData,pickQuarter); return; }
   $("timeline-label").textContent="Milestone timeline";
   $("timeline-count").textContent = person.events.length + " events";
@@ -175,17 +254,20 @@ function buildTimeline() {
 }
 function setPerson(p, year, quarter, milestone) {
   person = p;
-  overviewOrigin=undefined;
   quarterData = quarterHistory(p);
-  const targetYear = Number.isInteger(year) && year>=p.events[0].year && year<=p.events.at(-1).year ? year : p.openingYear;
-  currentQuarter = Number.isInteger(quarter) && quarter>=1 && quarter<=4 ?
-    clampQuarter(quarterData, makeQuarter(targetYear,quarter)) : preferredQuarter(p,quarterData,targetYear);
+  annualData = annualHistory(p,quarterData);
+  documentedYears = [...annualData.values()].filter(record => record.events.length).map(record => record.year);
+  currentYear = annualData.has(year) ? year : p.openingYear;
+  selected = nearestMilestone(currentYear);
+  if (!annualData.has(year) && p.peak) selected = p.events.indexOf(p.peak);
+  linkedMilestone = Number.isInteger(milestone) && p.events[milestone-1]?.year === currentYear;
+  if (linkedMilestone) selected = milestone-1;
+  currentQuarter = preferredQuarter(p,quarterData,currentYear,p.events[selected].year === currentYear ? p.events[selected] : undefined);
+  if (mode === "quarter" && Number.isInteger(quarter) && quarter>=1 && quarter<=4) selectQuarter(makeQuarter(currentYear,quarter));
+  $("annual-year").replaceChildren(...[...annualData.values()].map(({year, events}) =>
+    new Option(year + (events.length ? " · " + events.length + (events.length === 1 ? " event" : " events") : ""), year)));
   setupYearOptions(quarterData);
   setLayout();
-  const requested = p.events.findIndex((e) => e.year === targetYear);
-  selected = requested < 0 ? p.events.findIndex((e) => e.year === p.openingYear) : requested;
-  if (!Number.isInteger(year) && p.peak) selected=p.events.indexOf(p.peak);
-  if (Number.isInteger(milestone) && p.events[milestone-1]?.year===targetYear) selected=milestone-1;
   $("category").textContent = p.category;
   $("profile-name").textContent = p.name;
   $("lifespan").textContent = lifetime(p);
@@ -207,7 +289,7 @@ function setPerson(p, year, quarter, milestone) {
     $("peak-title").textContent = peak.title;
   }
   $("method-profile").textContent = measures[p.metric] || "The profile’s metric is " + p.metric.toLowerCase() + ".";
-  $("timeline").open = false;
+  $("timeline").open = mode === "year";
   document.title = p.name + " · Renowned Path";
   buildTimeline();
   showEvent();
@@ -219,6 +301,7 @@ function markNav(collection) {
   $("explorer-link").setAttribute("aria-current", collection ? "false" : "location");
 }
 function goToPerson(p) {
+  mode = "year";
   setPerson(p);
   updateUrl(true);
   if ($("find-dialog").open) $("find-dialog").close();
@@ -230,10 +313,9 @@ function goToPerson(p) {
 function restore() {
   const q = new URLSearchParams(location.search);
   const p = profiles.find((item) => item.id === q.get("figure")) || profiles[0];
-  // Legacy links with a year and no quarter still open the lifetime chart.
   const axis = q.get("axis");
   if (axis === "age" || axis === "year") mode = axis;
-  else mode = q.has("quarter") || !q.has("year") ? "quarter" : "year";
+  else mode = /^[1-4]$/.test(q.get("quarter") || "") ? "quarter" : "year";
   setPerson(p, q.has("year") ? Number(q.get("year")) : undefined, q.has("quarter") ? Number(q.get("quarter")) : undefined, Number(q.get("milestone")));
   markNav(location.hash === "#collection");
 }
@@ -242,30 +324,24 @@ $("explorer-link").addEventListener("click",() => markNav(false));
 $("collection-link").addEventListener("click",() => markNav(true));
 function step(direction) {
   if (mode==="quarter") pickQuarter(currentQuarter+direction);
+  else if (mode==="year") pickYear(currentYear+direction);
   else pickEvent(selected+direction);
 }
 $("next").addEventListener("click", () => step(1));
 $("prev").addEventListener("click", () => step(-1));
 $("quarter-year").addEventListener("change", e => pickQuarter(makeQuarter(Number(e.target.value),numberOfQuarter(currentQuarter))));
+$("annual-year").addEventListener("change", e => pickYear(Number(e.target.value)));
+function switchView(name) {
+  if (name === mode) return;
+  mode = name;
+  setLayout();
+  $("timeline").open = mode === "year";
+  buildTimeline();
+  showEvent();
+  updateUrl();
+}
 for (const name of ["quarter","year","age"]) {
-  $("mode-" + name).addEventListener("click", () => {
-    if (name===mode) return;
-    if (name==="quarter") {
-      currentQuarter=overviewOrigin?.index===selected ? overviewOrigin.key : preferredQuarter(person,quarterData,person.events[selected].year,person.events[selected]);
-      overviewOrigin=undefined;
-    } else if (mode==="quarter") {
-      const year=yearOfQuarter(currentQuarter);
-      const dated=quarterData.byQuarter.get(currentQuarter)?.at(-1);
-      const exact=dated ? person.events.findIndex(e=>e.year===year && (e.date ? e.date===dated.date && e.title===dated.title : e.title===dated.title)) : -1;
-      selected=exact>=0 ? exact : person.events.reduce((best,e,i)=>Math.abs(e.year-year)<Math.abs(person.events[best].year-year)?i:best,0);
-      overviewOrigin={key:currentQuarter,index:selected};
-    }
-    mode=name;
-    setLayout();
-    buildTimeline();
-    showEvent();
-    updateUrl();
-  });
+  $("mode-" + name).addEventListener("click", () => switchView(name));
 }
 const normalize = value => String(value).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[.’’']/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const searchFields = new Map(profiles.map(p=>[p.id, normalize([p.name,p.native,p.aliases,p.role,p.category,p.place,birthplaces[p.id].place,birthplaces[p.id].country].filter(Boolean).join(" "))]));
