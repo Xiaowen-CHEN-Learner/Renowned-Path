@@ -1,4 +1,5 @@
 import { profiles } from "./profiles.js";
+import { pictures, birthplaces } from "./catalog/profile-media.js";
 import { drawTrajectory } from "./chart.js";
 import { quarterHistory, preferredQuarter, clampQuarter, makeQuarter, numberOfQuarter, yearOfQuarter } from "./quarters.js";
 import { drawQuarterChart } from "./quarter-chart.js";
@@ -6,6 +7,7 @@ import { setupYearOptions, showQuarter, makeQuarterTimeline } from "./quarter-re
 
 const $ = (id) => document.getElementById(id);
 const iconPaths = {
+  expand: '<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/>',
   pin: '<path d="M19 9.5c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="9.5" r="2.2"/>',
@@ -27,21 +29,15 @@ const span = (name, content) => {
   el.textContent = content;
   return el;
 };
-const portrait = (person) => "./assets/" + person.id + ".webp";
+const portrait = person => "./assets/portraits/" + person.id + ".webp";
 const lifetime = (person) => (person.bornApprox ? "c. " : "") + person.events[0].year + " – " + person.events.at(-1).year;
 const imageFor = (person, className) => {
-  if (person.typographic) {
-    const parts = person.name.replace(/ (Jr\.?|II)$/i,"").split(/\s+/);
-    const initials = parts[0][0] + (parts.length>1 ? parts.at(-1)[0] : "");
-    const tile = span((className || "result-portrait") + " letterpress", initials);
-    tile.classList.add("tone-"+person.category.toLowerCase());
-    tile.setAttribute("aria-hidden","true");
-    return tile;
-  }
   const img = document.createElement("img");
   img.src = portrait(person);
   img.alt = "";
   img.loading = "lazy";
+  img.decoding = "async";
+  img.style.objectPosition = pictures[person.id].position || "50% 27%";
   img.className = className;
   return img;
 };
@@ -52,7 +48,7 @@ const measures = {
   "Career standing": "Bryant’s index tracks his standing as a player in professional basketball. Championships, leadership, individual honors and injury shape the selected milestones."
 };
 
-let person, quarterData, currentQuarter, overviewOrigin, selected = 0, mode = "quarter", filter = "All figures";
+let person, quarterData, currentQuarter, overviewOrigin, selected = 0, mode = "quarter";
 const chart = $("trajectory");
 function openDialog(dialog) {
   document.body.style.overflow = "hidden";
@@ -69,6 +65,28 @@ document.querySelectorAll("dialog").forEach((dialog) => {
 });
 document.querySelectorAll(".method-button").forEach((button) => {
   button.addEventListener("click", () => openDialog($("method-dialog")));
+});
+
+function creditLink(label, url) {
+  const link = document.createElement("a");
+  link.textContent = label;
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+$("portrait-open").addEventListener("click", () => {
+  const picture = pictures[person.id];
+  $("portrait-name").textContent = person.name;
+  $("full-portrait").src = portrait(person);
+  $("full-portrait").alt = "Portrait of " + person.name;
+  $("portrait-credit").textContent = picture.credit;
+  const rights = picture.licenseUrl ? creditLink(picture.license, picture.licenseUrl) : document.createTextNode(picture.license);
+  const notes = [rights];
+  if (picture.source) notes.push(" · ",creditLink("Original image",picture.source));
+  notes.push(" · Resized for display");
+  $("portrait-license").replaceChildren(...notes);
+  openDialog($("portrait-dialog"));
 });
 
 function updateUrl(push = false) {
@@ -171,20 +189,22 @@ function setPerson(p, year, quarter, milestone) {
   $("category").textContent = p.category;
   $("profile-name").textContent = p.name;
   $("lifespan").textContent = lifetime(p);
-  $("place").textContent = p.place || p.role;
-  $("meta-icon").innerHTML = icon(p.place ? "pin" : "book");
+  $("profile-role").textContent = p.role;
+  const birth = birthplaces[p.id];
+  const region = [birth.place,birth.country].filter(Boolean).join(", ");
+  $("place").textContent = "Born in " + region;
+  $("place").href = birth.source;
+  $("place").setAttribute("aria-label","Birthplace of "+p.name+": "+region+" (source opens in a new tab)");
   $("profile-summary").textContent = p.summary;
   $("metric").textContent = p.metric;
-  const hero = $("hero-portrait");
-  hero.parentElement.hidden = Boolean(p.typographic);
-  $("peak-exhibit").hidden = !p.typographic;
-  hero.closest(".hero").classList.toggle("catalog-hero",Boolean(p.typographic));
-  if (p.typographic) {
-    $("peak-year").textContent = p.peak.year;
-    $("peak-title").textContent = p.peak.title;
-  } else {
-    hero.src = portrait(p);
-    hero.alt = "Editorial illustration of " + p.name;
+  $("hero-portrait").src = portrait(p);
+  $("hero-portrait").alt = "Portrait of " + p.name;
+  $("portrait-open").setAttribute("aria-label","View portrait and credit for "+p.name);
+  const peak = p.peak;
+  $("peak-exhibit").hidden = !peak;
+  if (peak) {
+    $("peak-year").textContent = peak.year;
+    $("peak-title").textContent = peak.title;
   }
   $("method-profile").textContent = measures[p.metric] || "The profile’s metric is " + p.metric.toLowerCase() + ".";
   $("timeline").open = false;
@@ -248,27 +268,42 @@ for (const name of ["quarter","year","age"]) {
   });
 }
 const normalize = value => String(value).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[.’’']/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
-const searchFields = new Map(profiles.map(p=>[p.id, normalize([p.name,p.native,p.aliases,p.role,p.category,p.place].filter(Boolean).join(" "))]));
+const searchFields = new Map(profiles.map(p=>[p.id, normalize([p.name,p.native,p.aliases,p.role,p.category,p.place,birthplaces[p.id].place,birthplaces[p.id].country].filter(Boolean).join(" "))]));
 function matchesQuery(person, query) {
   const words = normalize(query).split(/\s+/);
   return words.every(word=>searchFields.get(person.id).includes(word));
 }
 function buildCollection() {
-  const matches = profiles.filter(p=>(filter==="All figures" || p.category===filter) && matchesQuery(p,$("collection-query").value));
+  const field = $("filters").value;
+  const country = $("location-filter").value;
+  const query = $("collection-query").value;
+  const matches = profiles.filter(p=>(!field || p.category===field) && (!country || birthplaces[p.id].country===country) && matchesQuery(p,query));
+  $("clear-filters").hidden = !field && !country && !query;
   $("collection-count").textContent = matches.length + (matches.length===1?" figure":" figures");
   $("collection-grid").replaceChildren(...matches.map((p) => {
     const button = document.createElement("button"), words = span("card-body","");
     button.className = "figure-card";
-    words.append(span("card-cat",p.category), span("card-title",p.name), span("card-years",lifetime(p)));
+    words.append(span("card-cat",p.category), span("card-title",p.name), span("card-years",lifetime(p)+" · "+birthplaces[p.id].country));
     button.append(imageFor(p,"card-portrait"), words);
     button.addEventListener("click",() => goToPerson(p));
     return button;
   }));
-  if (!matches.length) $("collection-grid").append(span("empty","No matching figures. Try another name or field."));
+  if (!matches.length) $("collection-grid").append(span("empty","No figures match these filters."));
 }
-const fields = [...new Set(profiles.map(p=>p.category))].sort();
-for (const name of ["All figures",...fields]) $("filters").add(new Option(name,name));
-$("filters").onchange = () => { filter=$("filters").value; buildCollection(); };
+for (const [id,all,values] of [
+  ["filters","All fields",profiles.map(p=>p.category)],
+  ["location-filter","All locations",profiles.map(p=>birthplaces[p.id].country)]
+]) {
+  const select = $(id);
+  select.add(new Option(all,""));
+  for (const value of [...new Set(values)].sort((a,b)=>a.localeCompare(b))) select.add(new Option(value,value));
+  select.addEventListener("change",buildCollection);
+}
+$("clear-filters").addEventListener("click",()=>{
+  for (const id of ["collection-query","filters","location-filter"]) $(id).value="";
+  buildCollection();
+  $("collection-query").focus();
+});
 $("collection-query").addEventListener("input",buildCollection);
 function renderMatches() {
   const matches = profiles.filter(p=>matchesQuery(p,$("query").value));
@@ -278,7 +313,7 @@ function renderMatches() {
     button.className = "search-result";
     const body = span("result-body","");
     const title = document.createElement("strong"), description = document.createElement("small");
-    title.textContent = p.name; description.textContent = lifetime(p) + " · " + p.role;
+    title.textContent = p.name; description.textContent = lifetime(p) + " · " + p.role + " · "+birthplaces[p.id].country;
     body.append(title,description);
     button.append(imageFor(p,""),body);
     button.insertAdjacentHTML("beforeend",icon("chevron-right"));

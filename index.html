@@ -27,14 +27,20 @@
     <noscript><p>Enable JavaScript to explore the charts and their source-linked milestones.</p></noscript>
     <section class="hero" aria-labelledby="profile-name">
       <div class="engraving" aria-hidden="true"></div>
-      <div class="hero-art"><img id="hero-portrait" src="./assets/mao-zedong.webp" alt=""></div>
-      <div class="peak-exhibit" id="peak-exhibit" hidden><span class="peak-caption">Selected peak</span><span class="peak-year" id="peak-year"></span><span class="peak-title" id="peak-title"></span></div>
       <div class="hero-copy">
         <div class="hero-kicker"><span class="short-line"></span><span>Figure explorer</span><span class="kicker-slash">/</span><span id="category">Politics</span></div>
         <h1 id="profile-name">Mao Zedong</h1>
-        <div class="hero-meta"><span><i data-icon="calendar"></i><span id="lifespan">1893 – 1976</span></span><b></b><span><span id="meta-icon"><i data-icon="pin"></i></span><span id="place">China</span></span></div>
+        <p class="profile-role" id="profile-role"></p>
+        <div class="hero-meta"><span><i data-icon="calendar"></i><span id="lifespan">1893 – 1976</span></span><b></b><span><i data-icon="pin"></i><a id="place" target="_blank" rel="noopener noreferrer">Born in China</a></span></div>
         <p id="profile-summary">From a farming village in Hunan, Mao rose to lead the revolution that established the People’s Republic of China.</p>
+        <p class="profile-peak" id="peak-exhibit" hidden><span>Selected peak</span> <strong id="peak-year"></strong> · <span id="peak-title"></span></p>
       </div>
+      <figure class="portrait-plate">
+        <button type="button" id="portrait-open" aria-haspopup="dialog" aria-label="View portrait and image credit">
+          <img id="hero-portrait" alt="" fetchpriority="high">
+          <span class="portrait-action"><i data-icon="expand"></i> View portrait</span>
+        </button>
+      </figure>
     </section>
 
     <div class="analysis-grid" id="chart-section">
@@ -71,7 +77,7 @@
 
     <section id="collection" aria-labelledby="collection-heading">
       <div class="collection-head"><div><div class="eyebrow"><span class="short-line"></span>The archive</div><h2 id="collection-heading">Explore the collection</h2></div></div>
-      <div class="archive-tools"><label class="search-field archive-search"><i data-icon="search"></i><input id="collection-query" type="search" autocomplete="off" placeholder="Search the collection" aria-label="Search the collection"></label><label class="archive-field">Field <select id="filters" aria-label="Filter figures by field"></select></label><span id="collection-count" role="status"></span></div>
+      <div class="archive-tools"><label class="search-field archive-search"><i data-icon="search"></i><input id="collection-query" type="search" autocomplete="off" placeholder="Search the collection" aria-label="Search the collection"></label><label class="archive-field">Field <select id="filters" aria-label="Filter figures by field"></select></label><label class="archive-field">Location of birth <select id="location-filter" aria-label="Filter by birth country" title="Country of birth, using present-day borders"></select></label><button id="clear-filters" type="button" hidden>Clear filters</button><span id="collection-count" role="status"></span></div>
       <div id="collection-grid" class="collection-grid"></div>
     </section>
   </main>
@@ -79,8 +85,13 @@
 
   <dialog id="find-dialog" aria-labelledby="find-title" class="dialog">
     <div class="dialog-top"><div><div class="eyebrow"><span class="short-line"></span>The collection</div><h2 id="find-title">Find a figure</h2></div><button class="close" aria-label="Close figure search" data-close><i data-icon="x"></i></button></div>
-    <label class="search-field"><i data-icon="search"></i><input id="query" type="search" autocomplete="off" placeholder="Search by name, role or field" aria-label="Search by name, role or field"></label>
+    <label class="search-field"><i data-icon="search"></i><input id="query" type="search" autocomplete="off" placeholder="Search by name, role, field or birthplace" aria-label="Search by name, role, field or birthplace"></label>
     <div id="match-count" class="sr-only" aria-live="polite"></div><div id="matches"></div>
+  </dialog>
+  <dialog id="portrait-dialog" class="dialog portrait-dialog" aria-labelledby="portrait-name">
+    <div class="dialog-top"><div><div class="eyebrow">Portrait</div><h2 id="portrait-name"></h2></div><button class="close" aria-label="Close portrait" data-close><i data-icon="x"></i></button></div>
+    <img id="full-portrait" alt="">
+    <div class="portrait-details"><p id="portrait-credit"></p><p id="portrait-license"></p></div>
   </dialog>
   <dialog id="method-dialog" aria-labelledby="method-title" class="dialog method-dialog">
     <div class="dialog-top"><div><div class="eyebrow"><span class="short-line"></span>Methodology</div><h2 id="method-title">Reading a life path</h2></div><button class="close" aria-label="Close methodology" data-close><i data-icon="x"></i></button></div>
@@ -90,7 +101,7 @@
       <dt>Lifetime overview</dt><dd>In Year and Age, straight lines connect the original editorial milestones. Their slopes show the direction of change between those events.</dd></dl>
     <p id="method-profile"></p>
     <p><strong>Year and age.</strong> The age view uses the person’s age at the event when the date is known. For events dated only to a year, the label shows both possible ages and the point sits midway between them.</p>
-    <p><strong>Sources and portraits.</strong> Each milestone links to a historical or biographical source. The scores are editorial judgments. The engraved portraits are AI-generated illustrations. Other profiles display their selected peak milestone in the header. An approximate birth year carries a “c.” in the profile. When the birth quarter is unknown, the entire year is available to browse and the birth appears as a year-level record.</p>
+    <p><strong>Sources and portraits.</strong> Each milestone links to a historical or biographical source. The scores are editorial judgments. Open a portrait to see the image credit, rights information and original source. The location filter uses the present-day country of each person’s birthplace. The place named in the profile links to its biographical source. An approximate birth year carries a “c.” in the profile. When the birth quarter is unknown, the entire year is available to browse and the birth appears as a year-level record.</p>
   </dialog>
 </body>
 </html>

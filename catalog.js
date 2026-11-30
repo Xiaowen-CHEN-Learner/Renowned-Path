@@ -40,6 +40,6 @@ function makeProfile(record) {
   }
   const peak = events.find(e=>e.score===100);
   return {id,name,role,summary,category,events,metric:metrics[category],openingYear:peak.year,peak,
-    aliases:record.aliases || "", bornApprox:record.bornApprox===true, typographic:true};
+    aliases:record.aliases || "", bornApprox:record.bornApprox===true};
 }
 export const additionalProfiles = [...science,...publicLife,...literature,...arts].map(makeProfile);
