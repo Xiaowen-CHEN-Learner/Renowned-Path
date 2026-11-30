@@ -1,3 +1,5 @@
+import { additionalProfiles } from "./catalog.js";
+
 export const profiles = [
   {
     "id": "mao-zedong",
@@ -1047,5 +1049,6 @@ export const profiles = [
     ],
     "place": "China",
     "openingYear": 2013
-  }
+  },
+  ...additionalProfiles
 ];

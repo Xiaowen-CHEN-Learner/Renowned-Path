@@ -52,7 +52,7 @@ function bound(value, min, max) {
 export function ageLabel(profile, event) {
   if (Number.isInteger(event.age)) return "Age " + event.age;
   const elapsed = event.year - profile.events[0].year;
-  return elapsed === 0 ? "Age 0" : `Age ${elapsed - 1}–${elapsed}`;
+  return elapsed === 0 ? "Age 0" : `${profile.bornApprox ? "About age" : "Age"} ${elapsed - 1}–${elapsed}`;
 }
 
 export function drawTrajectory(svg, profile, index, mode, select) {
@@ -151,7 +151,7 @@ export function drawTrajectory(svg, profile, index, mode, select) {
   node(ink, "circle", { cx: pinX, cy: y(picked.score), r: 10, fill: COPPER, "fill-opacity": 0.16 });
   node(ink, "circle", { cx: pinX, cy: y(picked.score), r: 5.8, fill: COPPER, stroke: "#fffaf2", "stroke-width": 2 });
 
-  const pinWidth = asAge ? 76 : 49;
+  const pinWidth = asAge ? Math.max(76, 14 + 7 * xLabel(picked).length) : 49;
   const labelX = bound(pinX, pinWidth / 2 + 1, width - pinWidth / 2 - 1);
   node(ink, "rect", {
     x: labelX - pinWidth / 2, y: 1, width: pinWidth, height: 22, rx: 3, fill: DARK,
@@ -177,7 +177,8 @@ export function drawTrajectory(svg, profile, index, mode, select) {
     if (px < left - 9 || px > right + 9 || py < 0 || py > bottom + 7) return -1;
     let best = 0;
     for (let i = 1; i < events.length; i++) {
-      if (Math.abs(px - eventX(events[i])) < Math.abs(px - eventX(events[best]))) best = i;
+      const dx = Math.abs(px - eventX(events[i])), bestDx = Math.abs(px - eventX(events[best]));
+      if (dx < bestDx || (dx === bestDx && Math.abs(py-y(events[i].score)) < Math.abs(py-y(events[best].score)))) best = i;
     }
     return best;
   }

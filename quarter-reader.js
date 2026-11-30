@@ -66,7 +66,7 @@ export function showQuarter(h,key,choose) {
     const last=rec.score;
     nodes.push(tag("p","quarter-carry","Last dated score: "+last.event.score+"/100 · "+quarterLabel(last.key)+" · "+last.event.title+"."));
   }
-  if(rec.uncertain && !rec.annual) {
+  if(rec.uncertain && !rec.annual.length) {
     nodes.push(tag("p","quarter-carry","The "+rec.uncertain.year+" milestone has an annual score of "+rec.uncertain.score+"/100. Its quarter is unknown, so the quarterly line pauses until another dated score."));
   }
   if(rec.context.length){
@@ -78,8 +78,8 @@ export function showQuarter(h,key,choose) {
       nodes.push(contextBlock(label+" · "+quarterLabel(k),adjacent.title,adjacent.text,adjacent));
     }
   }
-  if(rec.annual){
-    nodes.push(contextBlock("Year-level record · quarter unknown",rec.annual.title,rec.annual.text+" Annual editorial score: "+rec.annual.score+"/100.",rec.annual));
+  for (const entry of rec.annual){
+    nodes.push(contextBlock("Year-level record · quarter unknown",entry.title,entry.text+" Annual editorial score: "+entry.score+"/100.",entry));
   }
   panel.replaceChildren(...nodes);
   for(const [id,dest,title] of [["prior-dated",rec.before,"Previous"],["following-dated",rec.after,"Next"]]){
@@ -99,7 +99,7 @@ export function makeQuarterTimeline(h,choose) {
     btn.onclick=()=>{choose(k);$("trajectory-heading").focus({preventScroll:true});$("chart-section").scrollIntoView({block:"start"})};
     li.append(btn);entries.push({at:k,li});
   }
-  for(const [year,item] of h.yearOnly) {
+  for(const [year,items] of h.yearOnly) for(const item of items) {
     const li=tag("li","annual-row");
     li.append(tag("span","year",String(year)),tag("span","",item.title+" · Quarter unknown"),sourceLink(item));
     entries.push({at:makeQuarter(year,4)+.5,li});

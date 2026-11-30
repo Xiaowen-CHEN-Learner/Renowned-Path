@@ -14,6 +14,7 @@ function keyOf(date) {
 }
 export function dateLabel(date) {
   const [year, month, day] = date.split("-");
+  if (!month) return year;
   if (month.startsWith("Q")) return year + " " + month;
   return months[Number(month)-1] + (day ? " " + Number(day) + "," : "") + " " + year;
 }
@@ -28,11 +29,14 @@ export function quarterHistory(profile) {
     byQuarter.get(key).push(event);
   }
   for (const milestone of profile.events) {
-    const anchor = data.anchors[milestone.year];
+    const anchor = milestone.date ? (milestone.date.length > 4 ? milestone : null) : data.anchors[milestone.year];
     if (anchor) add({...milestone, ...anchor});
-    else yearOnly.set(milestone.year, milestone);
+    else {
+      if (!yearOnly.has(milestone.year)) yearOnly.set(milestone.year, []);
+      yearOnly.get(milestone.year).push(milestone);
+    }
   }
-  for (const event of data.extra) add(event);
+  for (const event of data?.extra || []) add(event);
   const keys = Array.from(byQuarter.keys()).sort((a,b)=>a-b);
   const scored = [];
   for (const key of keys) {
@@ -41,16 +45,23 @@ export function quarterHistory(profile) {
     const ratings = events.filter(e=>Number.isInteger(e.score));
     if (ratings.length) scored.push({key, event:ratings.at(-1)});
   }
-  const first = keyOf(data.anchors[profile.events[0].year].date);
-  const last = keyOf(data.anchors[profile.events.at(-1).year].date);
-  const periods = data.periods.map(p=>({...p,start:keyOf(p.from),end:keyOf(p.to)}));
-  const undatedScores = Array.from(yearOnly.values()).sort((a,b)=>a.year-b.year);
+  // If only the birth year is known, allow browsing it without assigning a birth quarter.
+  function boundary(milestone, q) {
+    const date = milestone.date || data.anchors[milestone.year].date;
+    return date.length > 4 ? keyOf(date) : makeQuarter(milestone.year,q);
+  }
+  const first = boundary(profile.events[0],1);
+  const last = boundary(profile.events.at(-1),4);
+  const periods = (data?.periods || []).map(p=>({...p,start:keyOf(p.from),end:keyOf(p.to)}));
+  const undatedScores = Array.from(yearOnly.values()).flat().sort((a,b)=>a.year-b.year);
   const history = {first,last,keys,scored,byQuarter,yearOnly,undatedScores,periods};
   cache.set(profile.id,history);
   return history;
 }
-export function preferredQuarter(profile, history, year) {
-  const anchor = quarterlyData[profile.id].anchors[year];
+export function preferredQuarter(profile, history, year, milestone) {
+  const chosen = milestone || (profile.peak?.year === year ? profile.peak : undefined);
+  if (chosen?.date?.length > 4) return keyOf(chosen.date);
+  const anchor = quarterlyData[profile.id]?.anchors[year];
   const datedKey = history.keys.find(k=>yearOfQuarter(k)===year);
   return clampQuarter(history, anchor ? keyOf(anchor.date) : (datedKey ?? makeQuarter(year,1)));
 }
@@ -69,7 +80,7 @@ export function quarterRecord(h,key) {
   return {
     events:h.byQuarter.get(key) || [],
     context:h.periods.filter(p=>p.start<=key && key<=p.end),
-    annual:h.yearOnly.get(yearOfQuarter(key)),
+    annual:h.yearOnly.get(yearOfQuarter(key)) || [],
     score:scoreAt(h,key),
     uncertain:undatedSince(h,key,h.scored.findLast(s=>s.key<=key)),
     before:h.keys.findLast(k=>k<key),

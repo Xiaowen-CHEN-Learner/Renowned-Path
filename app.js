@@ -28,8 +28,16 @@ const span = (name, content) => {
   return el;
 };
 const portrait = (person) => "./assets/" + person.id + ".webp";
-const lifetime = (person) => person.events[0].year + " – " + person.events.at(-1).year;
+const lifetime = (person) => (person.bornApprox ? "c. " : "") + person.events[0].year + " – " + person.events.at(-1).year;
 const imageFor = (person, className) => {
+  if (person.typographic) {
+    const parts = person.name.replace(/ (Jr\.?|II)$/i,"").split(/\s+/);
+    const initials = parts[0][0] + (parts.length>1 ? parts.at(-1)[0] : "");
+    const tile = span((className || "result-portrait") + " letterpress", initials);
+    tile.classList.add("tone-"+person.category.toLowerCase());
+    tile.setAttribute("aria-hidden","true");
+    return tile;
+  }
   const img = document.createElement("img");
   img.src = portrait(person);
   img.alt = "";
@@ -72,6 +80,8 @@ function updateUrl(push = false) {
   else url.searchParams.delete("quarter");
   if (mode === "age") url.searchParams.set("axis", "age");
   else url.searchParams.delete("axis");
+  if (!quarterly && person.events.filter(e=>e.year===person.events[selected].year).length>1) url.searchParams.set("milestone",selected+1);
+  else url.searchParams.delete("milestone");
   url.hash = "";
   if (push && url.href !== location.href) history.pushState(null, "", url);
   else history.replaceState(null, "", url);
@@ -145,7 +155,7 @@ function buildTimeline() {
     li.append(button); return li;
   }));
 }
-function setPerson(p, year, quarter) {
+function setPerson(p, year, quarter, milestone) {
   person = p;
   overviewOrigin=undefined;
   quarterData = quarterHistory(p);
@@ -156,14 +166,26 @@ function setPerson(p, year, quarter) {
   setLayout();
   const requested = p.events.findIndex((e) => e.year === targetYear);
   selected = requested < 0 ? p.events.findIndex((e) => e.year === p.openingYear) : requested;
+  if (!Number.isInteger(year) && p.peak) selected=p.events.indexOf(p.peak);
+  if (Number.isInteger(milestone) && p.events[milestone-1]?.year===targetYear) selected=milestone-1;
   $("category").textContent = p.category;
   $("profile-name").textContent = p.name;
   $("lifespan").textContent = lifetime(p);
-  $("place").textContent = p.place;
+  $("place").textContent = p.place || p.role;
+  $("meta-icon").innerHTML = icon(p.place ? "pin" : "book");
   $("profile-summary").textContent = p.summary;
   $("metric").textContent = p.metric;
-  $("hero-portrait").src = portrait(p);
-  $("hero-portrait").alt = "Editorial illustration of " + p.name;
+  const hero = $("hero-portrait");
+  hero.parentElement.hidden = Boolean(p.typographic);
+  $("peak-exhibit").hidden = !p.typographic;
+  hero.closest(".hero").classList.toggle("catalog-hero",Boolean(p.typographic));
+  if (p.typographic) {
+    $("peak-year").textContent = p.peak.year;
+    $("peak-title").textContent = p.peak.title;
+  } else {
+    hero.src = portrait(p);
+    hero.alt = "Editorial illustration of " + p.name;
+  }
   $("method-profile").textContent = measures[p.metric] || "The profile’s metric is " + p.metric.toLowerCase() + ".";
   $("timeline").open = false;
   document.title = p.name + " · Renowned Path";
@@ -192,7 +214,7 @@ function restore() {
   const axis = q.get("axis");
   if (axis === "age" || axis === "year") mode = axis;
   else mode = q.has("quarter") || !q.has("year") ? "quarter" : "year";
-  setPerson(p, q.has("year") ? Number(q.get("year")) : undefined, q.has("quarter") ? Number(q.get("quarter")) : undefined);
+  setPerson(p, q.has("year") ? Number(q.get("year")) : undefined, q.has("quarter") ? Number(q.get("quarter")) : undefined, Number(q.get("milestone")));
   markNav(location.hash === "#collection");
 }
 window.addEventListener("popstate",restore);
@@ -209,11 +231,13 @@ for (const name of ["quarter","year","age"]) {
   $("mode-" + name).addEventListener("click", () => {
     if (name===mode) return;
     if (name==="quarter") {
-      currentQuarter=overviewOrigin?.index===selected ? overviewOrigin.key : preferredQuarter(person,quarterData,person.events[selected].year);
+      currentQuarter=overviewOrigin?.index===selected ? overviewOrigin.key : preferredQuarter(person,quarterData,person.events[selected].year,person.events[selected]);
       overviewOrigin=undefined;
     } else if (mode==="quarter") {
       const year=yearOfQuarter(currentQuarter);
-      selected=person.events.reduce((best,e,i)=>Math.abs(e.year-year)<Math.abs(person.events[best].year-year)?i:best,0);
+      const dated=quarterData.byQuarter.get(currentQuarter)?.at(-1);
+      const exact=dated ? person.events.findIndex(e=>e.year===year && (e.date ? e.date===dated.date && e.title===dated.title : e.title===dated.title)) : -1;
+      selected=exact>=0 ? exact : person.events.reduce((best,e,i)=>Math.abs(e.year-year)<Math.abs(person.events[best].year-year)?i:best,0);
       overviewOrigin={key:currentQuarter,index:selected};
     }
     mode=name;
@@ -223,9 +247,16 @@ for (const name of ["quarter","year","age"]) {
     updateUrl();
   });
 }
+const normalize = value => String(value).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[.’’']/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const searchFields = new Map(profiles.map(p=>[p.id, normalize([p.name,p.native,p.aliases,p.role,p.category,p.place].filter(Boolean).join(" "))]));
+function matchesQuery(person, query) {
+  const words = normalize(query).split(/\s+/);
+  return words.every(word=>searchFields.get(person.id).includes(word));
+}
 function buildCollection() {
-  for (const btn of $("filters").children) btn.setAttribute("aria-pressed", String(btn.textContent === filter));
-  $("collection-grid").replaceChildren(...profiles.filter((p) => filter === "All figures" || p.category === filter).map((p) => {
+  const matches = profiles.filter(p=>(filter==="All figures" || p.category===filter) && matchesQuery(p,$("collection-query").value));
+  $("collection-count").textContent = matches.length + (matches.length===1?" figure":" figures");
+  $("collection-grid").replaceChildren(...matches.map((p) => {
     const button = document.createElement("button"), words = span("card-body","");
     button.className = "figure-card";
     words.append(span("card-cat",p.category), span("card-title",p.name), span("card-years",lifetime(p)));
@@ -233,16 +264,14 @@ function buildCollection() {
     button.addEventListener("click",() => goToPerson(p));
     return button;
   }));
+  if (!matches.length) $("collection-grid").append(span("empty","No matching figures. Try another name or field."));
 }
-for (const name of ["All figures","Politics","Investing","Sport"]) {
-  const btn = document.createElement("button");
-  btn.textContent = name;
-  btn.onclick = () => { filter = name; buildCollection(); };
-  $("filters").append(btn);
-}
+const fields = [...new Set(profiles.map(p=>p.category))].sort();
+for (const name of ["All figures",...fields]) $("filters").add(new Option(name,name));
+$("filters").onchange = () => { filter=$("filters").value; buildCollection(); };
+$("collection-query").addEventListener("input",buildCollection);
 function renderMatches() {
-  const query = $("query").value.trim().toLocaleLowerCase();
-  const matches = profiles.filter((p) => [p.name,p.native,p.role,p.category,p.place].join(" ").toLocaleLowerCase().includes(query));
+  const matches = profiles.filter(p=>matchesQuery(p,$("query").value));
   $("match-count").textContent = matches.length + (matches.length === 1 ? " figure" : " figures") + " found";
   $("matches").replaceChildren(...matches.map((p) => {
     const button = document.createElement("button");

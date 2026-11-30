@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b24">
-  <meta name="description" content="Explore the turning points in the lives of political leaders, investors and athletes through source-linked interactive charts.">
+  <meta name="description" content="Explore the turning points in the lives of scientists, artists, writers, leaders, athletes and innovators through source-linked interactive charts.">
   <title>Renowned Path — A biographical atlas</title>
   <link rel="icon" type="image/svg+xml" href="./mark.svg">
   <link rel="stylesheet" href="./styles.css">
@@ -28,10 +28,11 @@
     <section class="hero" aria-labelledby="profile-name">
       <div class="engraving" aria-hidden="true"></div>
       <div class="hero-art"><img id="hero-portrait" src="./assets/mao-zedong.webp" alt=""></div>
+      <div class="peak-exhibit" id="peak-exhibit" hidden><span class="peak-caption">Selected peak</span><span class="peak-year" id="peak-year"></span><span class="peak-title" id="peak-title"></span></div>
       <div class="hero-copy">
         <div class="hero-kicker"><span class="short-line"></span><span>Figure explorer</span><span class="kicker-slash">/</span><span id="category">Politics</span></div>
         <h1 id="profile-name">Mao Zedong</h1>
-        <div class="hero-meta"><span><i data-icon="calendar"></i><span id="lifespan">1893 – 1976</span></span><b></b><span><i data-icon="pin"></i><span id="place">China</span></span></div>
+        <div class="hero-meta"><span><i data-icon="calendar"></i><span id="lifespan">1893 – 1976</span></span><b></b><span><span id="meta-icon"><i data-icon="pin"></i></span><span id="place">China</span></span></div>
         <p id="profile-summary">From a farming village in Hunan, Mao rose to lead the revolution that established the People’s Republic of China.</p>
       </div>
     </section>
@@ -69,7 +70,8 @@
     </details>
 
     <section id="collection" aria-labelledby="collection-heading">
-      <div class="collection-head"><div><div class="eyebrow"><span class="short-line"></span>The archive</div><h2 id="collection-heading">Explore the collection</h2></div><div class="filters" id="filters" aria-label="Filter figures by field"></div></div>
+      <div class="collection-head"><div><div class="eyebrow"><span class="short-line"></span>The archive</div><h2 id="collection-heading">Explore the collection</h2></div></div>
+      <div class="archive-tools"><label class="search-field archive-search"><i data-icon="search"></i><input id="collection-query" type="search" autocomplete="off" placeholder="Search the collection" aria-label="Search the collection"></label><label class="archive-field">Field <select id="filters" aria-label="Filter figures by field"></select></label><span id="collection-count" role="status"></span></div>
       <div id="collection-grid" class="collection-grid"></div>
     </section>
   </main>
@@ -88,7 +90,7 @@
       <dt>Lifetime overview</dt><dd>In Year and Age, straight lines connect the original editorial milestones. Their slopes show the direction of change between those events.</dd></dl>
     <p id="method-profile"></p>
     <p><strong>Year and age.</strong> The age view uses the person’s age at the event when the date is known. For events dated only to a year, the label shows both possible ages and the point sits midway between them.</p>
-    <p><strong>Sources and portraits.</strong> Each milestone links to a historical or biographical source. The scores are editorial judgments. The engraved portraits are AI-generated illustrations.</p>
+    <p><strong>Sources and portraits.</strong> Each milestone links to a historical or biographical source. The scores are editorial judgments. The engraved portraits are AI-generated illustrations. Other profiles display their selected peak milestone in the header. An approximate birth year carries a “c.” in the profile. When the birth quarter is unknown, the entire year is available to browse and the birth appears as a year-level record.</p>
   </dialog>
 </body>
 </html>
