@@ -1,5 +1,6 @@
 import { profiles } from "./profiles.js";
 import { pictures, birthplaces } from "./catalog/profile-media.js";
+import { usInfluence } from "./catalog/us-influence.js";
 import { drawTrajectory } from "./chart.js";
 import { quarterHistory, preferredQuarter, clampQuarter, makeQuarter, numberOfQuarter, yearOfQuarter } from "./quarters.js";
 import { drawQuarterChart } from "./quarter-chart.js";
@@ -9,6 +10,9 @@ import { drawYearChart } from "./year-chart.js";
 import { setupYearTimeline, updateYearTimeline } from "./year-timeline.js";
 
 const $ = (id) => document.getElementById(id);
+const rankedProfiles = [...profiles].sort((a, b) =>
+  (usInfluence[a.id]?.rank ?? Infinity) - (usInfluence[b.id]?.rank ?? Infinity) || a.name.localeCompare(b.name));
+const rankedCount = rankedProfiles.filter(p => usInfluence[p.id]).length;
 const iconPaths = {
   expand: '<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
@@ -278,6 +282,13 @@ function setPerson(p, year, quarter, milestone) {
   $("place").href = birth.source;
   $("place").setAttribute("aria-label","Birthplace of "+p.name+": "+region+" (source opens in a new tab)");
   $("profile-summary").textContent = p.summary;
+  const influence = usInfluence[p.id];
+  $("influence-note").hidden = !influence;
+  if (influence) {
+    $("profile-rank").textContent = "#" + influence.rank + " of " + rankedCount;
+    $("influence-reason").textContent = influence.reason;
+    $("influence-source").replaceChildren(creditLink(influence.source, influence.url));
+  }
   $("metric").textContent = p.metric;
   $("hero-portrait").src = portrait(p);
   $("hero-portrait").alt = "Portrait of " + p.name;
@@ -312,7 +323,7 @@ function goToPerson(p) {
 }
 function restore() {
   const q = new URLSearchParams(location.search);
-  const p = profiles.find((item) => item.id === q.get("figure")) || profiles[0];
+  const p = profiles.find((item) => item.id === q.get("figure")) || rankedProfiles[0];
   const axis = q.get("axis");
   if (axis === "age" || axis === "year") mode = axis;
   else mode = /^[1-4]$/.test(q.get("quarter") || "") ? "quarter" : "year";
@@ -353,13 +364,18 @@ function buildCollection() {
   const field = $("filters").value;
   const country = $("location-filter").value;
   const query = $("collection-query").value;
-  const matches = profiles.filter(p=>(!field || p.category===field) && (!country || birthplaces[p.id].country===country) && matchesQuery(p,query));
+  const matches = rankedProfiles.filter(p=>(!field || p.category===field) && (!country || birthplaces[p.id].country===country) && matchesQuery(p,query));
   $("clear-filters").hidden = !field && !country && !query;
   $("collection-count").textContent = matches.length + (matches.length===1?" figure":" figures");
   $("collection-grid").replaceChildren(...matches.map((p) => {
     const button = document.createElement("button"), words = span("card-body","");
     button.className = "figure-card";
-    words.append(span("card-cat",p.category), span("card-title",p.name), span("card-years",lifetime(p)+" · "+birthplaces[p.id].country));
+    const influence = usInfluence[p.id];
+    const heading = span("card-heading", "");
+    if (influence) heading.append(span("card-rank", "#" + influence.rank));
+    heading.append(span("card-cat", p.category));
+    words.append(heading, span("card-title",p.name), span("card-years",lifetime(p)+" · "+birthplaces[p.id].country));
+    if (influence) words.append(span("card-impact", influence.reason));
     button.append(imageFor(p,"card-portrait"), words);
     button.addEventListener("click",() => goToPerson(p));
     return button;
@@ -382,14 +398,17 @@ $("clear-filters").addEventListener("click",()=>{
 });
 $("collection-query").addEventListener("input",buildCollection);
 function renderMatches() {
-  const matches = profiles.filter(p=>matchesQuery(p,$("query").value));
+  const matches = rankedProfiles.filter(p=>matchesQuery(p,$("query").value));
   $("match-count").textContent = matches.length + (matches.length === 1 ? " figure" : " figures") + " found";
   $("matches").replaceChildren(...matches.map((p) => {
     const button = document.createElement("button");
     button.className = "search-result";
     const body = span("result-body","");
     const title = document.createElement("strong"), description = document.createElement("small");
-    title.textContent = p.name; description.textContent = lifetime(p) + " · " + p.role + " · "+birthplaces[p.id].country;
+    title.textContent = p.name;
+    const influence = usInfluence[p.id];
+    const rankLabel = influence ? "U.S. rank #" + influence.rank + " · " : "";
+    description.textContent = rankLabel + lifetime(p) + " · " + p.role + " · " + birthplaces[p.id].country;
     body.append(title,description);
     button.append(imageFor(p,""),body);
     button.insertAdjacentHTML("beforeend",icon("chevron-right"));

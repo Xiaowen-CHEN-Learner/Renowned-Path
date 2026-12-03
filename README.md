@@ -2,6 +2,16 @@
 
 An interactive biographical atlas of 108 people in science, medicine, technology, public life, literature, arts, business and sport. The chart opens in Year. Select any calendar year to read its documented events, dates, sources and relevant period context. A decade timeline lists events in chronological groups. Open a quarter from a year’s event list or switch to Age to explore the original milestones. Each view supports bookmarks.
 
+## Influence on the United States
+
+[Browse the U.S. influence ranking](https://xiaowen-chen-learner.github.io/Renowned-Path/#collection)
+
+The collection ranks all 108 figures by the reach, depth and duration of their effects on American life and institutions. It includes people born abroad and considers both harmful and beneficial consequences. Each profile links to a source for its U.S. impact. The ordering is an editorial judgment. Orville and Wilbur Wright share a rank for their joint achievement.
+
+Open **U.S. ranking** to browse the list or narrow it by name, field and birthplace. Filters preserve each person’s overall rank. The home page opens at the highest-ranked figure, and existing links open their selected figure and year. The life chart measures milestones within one person’s career on its own scale.
+
+`catalog/us-influence.js` stores the rank, explanation and historical source keyed by profile ID.
+
 ## Run locally
 
 Serve the directory containing `index.html` with any static web server. From that directory, run the following command and open `http://localhost:8000`.

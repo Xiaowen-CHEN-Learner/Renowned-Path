@@ -222,6 +222,39 @@ body.quarter-mode .timeline li>button,.timeline .annual-row {grid-template-colum
 .portrait-details a {color:var(--ink);text-underline-offset:3px;}
 .card-portrait {width:95px;min-width:95px;max-width:95px;height:104px;align-self:center;}
 .card-years {line-height:1.5;}
+.influence-note {
+  display:grid;
+  grid-template-columns:minmax(8rem, auto) minmax(0, 1fr);
+  align-items:start;
+  gap:12px 28px;
+  margin-top:14px;
+  padding:18px 22px;
+  border:1px solid var(--border);
+  border-left:3px solid var(--copper);
+  border-radius:6px;
+  background:var(--paper);
+}
+.influence-note[hidden] {display:none;}
+.influence-note h2 {margin-bottom:4px;font:600 .78rem var(--mono);color:var(--muted);}
+#profile-rank {font:1.5rem var(--serif);color:var(--forest);}
+#profile-rank, #influence-source a {text-decoration:underline;text-underline-offset:3px;}
+#influence-reason, .ranking-method p {max-width:85ch;line-height:1.5;}
+#influence-source {margin-top:6px;font-size:.82rem;color:var(--muted);}
+.ranking-method {margin:-6px 0 20px;color:var(--muted);font-size:.92rem;}
+.ranking-method summary {width:fit-content;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.ranking-method p {margin-top:8px;}
+.collection-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+.card-heading {display:flex;align-items:center;gap:10px;}
+.card-rank {color:var(--forest);font:600 .97rem var(--mono);}
+.card-impact {margin-top:8px;font-size:.87rem;line-height:1.45;color:#374b40;}
+@media(max-width:720px) {
+  .collection-grid {grid-template-columns:1fr;}
+}
+@media(max-width:500px) {
+  .influence-note {grid-template-columns:1fr;padding:14px 16px;}
+  .influence-note > div:first-child {display:flex;align-items:baseline;gap:10px;}
+  #profile-rank {font-size:1.25rem;}
+}
 #clear-filters {color:#374d40;text-decoration:underline;text-underline-offset:3px;padding:5px;}
 .archive-field {flex-wrap:wrap;}
 @media(max-width:720px){.hero {grid-template-columns:minmax(0,1fr) minmax(124px,29%);column-gap:16px;}.hero-copy {width:auto;}.portrait-plate img{height:clamp(160px,23vw,210px);}}

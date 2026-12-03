@@ -17,7 +17,7 @@
       <a class="brand" href="./" aria-label="Renowned Path home"><img src="./mark.svg" width="36" height="36" alt="">Renowned Path</a>
       <nav aria-label="Main navigation">
         <a class="nav-link active" id="explorer-link" href="#explorer">Explorer</a>
-        <a class="nav-link" id="collection-link" href="#collection">Collection</a>
+        <a class="nav-link" id="collection-link" href="#collection">U.S. ranking</a>
         <button class="nav-link method-button">Methodology</button>
       </nav>
       <button class="find-btn" id="find-open"><i data-icon="search"></i><span>Find a figure</span><kbd>/</kbd></button>
@@ -29,10 +29,10 @@
       <div class="engraving" aria-hidden="true"></div>
       <div class="hero-copy">
         <div class="hero-kicker"><span class="short-line"></span><span>Figure explorer</span><span class="kicker-slash">/</span><span id="category">Politics</span></div>
-        <h1 id="profile-name">Mao Zedong</h1>
+        <h1 id="profile-name">Abraham Lincoln</h1>
         <p class="profile-role" id="profile-role"></p>
-        <div class="hero-meta"><span><i data-icon="calendar"></i><span id="lifespan">1893 – 1976</span></span><b></b><span><i data-icon="pin"></i><a id="place" target="_blank" rel="noopener noreferrer">Born in China</a></span></div>
-        <p id="profile-summary">From a farming village in Hunan, Mao rose to lead the revolution that established the People’s Republic of China.</p>
+        <div class="hero-meta"><span><i data-icon="calendar"></i><span id="lifespan">1809 – 1865</span></span><b></b><span><i data-icon="pin"></i><a id="place" target="_blank" rel="noopener noreferrer">Born in the United States</a></span></div>
+        <p id="profile-summary"></p>
         <p class="profile-peak" id="peak-exhibit" hidden><span>Selected peak</span> <strong id="peak-year"></strong> · <span id="peak-title"></span></p>
       </div>
       <figure class="portrait-plate">
@@ -41,6 +41,11 @@
           <span class="portrait-action"><i data-icon="expand"></i> View portrait</span>
         </button>
       </figure>
+    </section>
+
+    <section id="influence-note" class="influence-note" aria-labelledby="influence-title" hidden>
+      <div><h2 id="influence-title">U.S. influence</h2><a href="#collection" id="profile-rank"></a></div>
+      <div><p id="influence-reason"></p><p id="influence-source"></p></div>
     </section>
 
     <div class="analysis-grid" id="chart-section">
@@ -83,7 +88,12 @@
     </details>
 
     <section id="collection" aria-labelledby="collection-heading">
-      <div class="collection-head"><div><div class="eyebrow"><span class="short-line"></span>The archive</div><h2 id="collection-heading">Explore the collection</h2></div></div>
+      <div class="collection-head"><h2 id="collection-heading">Influence on the United States</h2></div>
+      <details class="ranking-method">
+        <summary>How the editorial ranking works</summary>
+        <p>This editorial ranking weighs how many Americans a person affected, how deeply institutions or daily life changed, and how long the effects lasted. It includes influence from abroad, lasting effects after death, and harmful as well as beneficial consequences. Sources document the examples. The order reflects an editorial judgment.</p>
+        <p>Ranks refer to the whole collection, even when you filter it. The Wright brothers share a place for their joint work. Each life chart uses a separate scale for milestones within that person’s lifetime.</p>
+      </details>
       <div class="archive-tools"><label class="search-field archive-search"><i data-icon="search"></i><input id="collection-query" type="search" autocomplete="off" placeholder="Search the collection" aria-label="Search the collection"></label><label class="archive-field">Field <select id="filters" aria-label="Filter figures by field"></select></label><label class="archive-field">Location of birth <select id="location-filter" aria-label="Filter by birth country" title="Country of birth, using present-day borders"></select></label><button id="clear-filters" type="button" hidden>Clear filters</button><span id="collection-count" role="status"></span></div>
       <div id="collection-grid" class="collection-grid"></div>
     </section>
