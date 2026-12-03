@@ -49,6 +49,7 @@ const imageFor = (person, className) => {
   return img;
 };
 const measures = {
+  "Capital allocation influence": "Buffett’s index tracks the scale and discretion of his capital allocation. The BNSF acquisition marks the editorial peak. Later scores reflect the transfer of formal decision-making authority.",
   "Political influence": "For this profile, the index tracks the authority to make decisions, set policy and influence other political actors. A high score measures the ability to exercise power, including when that power caused widespread harm.",
   "Formal political standing": "Puyi’s index tracks the rank attached to his formal titles. Regents governed during his Qing childhood, and Japanese authorities constrained his later role in Manchukuo.",
   "Investment influence": "Munger’s index tracks his role in allocating capital and influencing Berkshire Hathaway’s investment decisions. Portfolio returns and net worth would be different measures.",
@@ -351,6 +352,16 @@ function switchView(name) {
   showEvent();
   updateUrl();
 }
+$("events-jump").addEventListener("click", () => {
+  switchView("year");
+  const decade = $("decade-select");
+  if (decade.value) {
+    decade.value = "";
+    decade.dispatchEvent(new Event("change"));
+  }
+  $("timeline").open = true;
+  $("timeline").querySelector("summary").focus({preventScroll: true});
+});
 for (const name of ["quarter","year","age"]) {
   $("mode-" + name).addEventListener("click", () => switchView(name));
 }

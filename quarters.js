@@ -1,5 +1,6 @@
 // Periods use integer calendar quarters so stepping across Q4/Q1 is exact.
 import { quarterlyData } from "./quarter-data.js";
+import { importantEvents } from "./catalog/important-events.js";
 
 export const numberOfQuarter = key => key % 4 + 1;
 export const yearOfQuarter = key => Math.floor(key / 4);
@@ -24,6 +25,12 @@ export function quarterHistory(profile) {
   const data = quarterlyData[profile.id];
   const byQuarter = new Map(), yearOnly = new Map();
   function add(event) {
+    if (event.date.length === 4) {
+      const year = Number(event.date);
+      if (!yearOnly.has(year)) yearOnly.set(year, []);
+      yearOnly.get(year).push(event);
+      return;
+    }
     const key = keyOf(event.date);
     if (!byQuarter.has(key)) byQuarter.set(key,[]);
     byQuarter.get(key).push(event);
@@ -37,6 +44,7 @@ export function quarterHistory(profile) {
     }
   }
   for (const event of data?.extra || []) add(event);
+  for (const event of importantEvents[profile.id] || []) add(event);
   const keys = Array.from(byQuarter.keys()).sort((a,b)=>a-b);
   const scored = [];
   for (const key of keys) {
@@ -53,7 +61,7 @@ export function quarterHistory(profile) {
   const first = boundary(profile.events[0],1);
   const last = boundary(profile.events.at(-1),4);
   const periods = (data?.periods || []).map(p=>({...p,start:keyOf(p.from),end:keyOf(p.to)}));
-  const undatedScores = Array.from(yearOnly.values()).flat().sort((a,b)=>a.year-b.year);
+  const undatedScores = Array.from(yearOnly.values()).flat().filter(event => Number.isInteger(event.score)).sort((a,b)=>a.year-b.year);
   const history = {first,last,keys,scored,byQuarter,yearOnly,undatedScores,periods};
   cache.set(profile.id,history);
   return history;

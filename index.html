@@ -31,7 +31,7 @@
         <div class="hero-kicker"><span class="short-line"></span><span>Figure explorer</span><span class="kicker-slash">/</span><span id="category">Politics</span></div>
         <h1 id="profile-name">Abraham Lincoln</h1>
         <p class="profile-role" id="profile-role"></p>
-        <div class="hero-meta"><span><i data-icon="calendar"></i><span id="lifespan">1809 – 1865</span></span><b></b><span><i data-icon="pin"></i><a id="place" target="_blank" rel="noopener noreferrer">Born in the United States</a></span></div>
+        <div class="hero-meta"><span><i data-icon="calendar"></i><span id="lifespan">1809 – 1865</span></span><b></b><span><i data-icon="pin"></i><a id="place" target="_blank" rel="noopener noreferrer">Born in the United States</a></span><b></b><a href="#timeline" id="events-jump">Important events</a></div>
         <p id="profile-summary"></p>
         <p class="profile-peak" id="peak-exhibit" hidden><span>Selected peak</span> <strong id="peak-year"></strong> · <span id="peak-title"></span></p>
       </div>
@@ -82,8 +82,8 @@
 
     <div id="quarter-jumps" class="quarter-jumps" hidden><span>Jump to a documented quarter</span><button id="prior-dated"><i data-icon="chevron-left"></i><span></span></button><button id="following-dated"><span></span><i data-icon="chevron-right"></i></button></div>
     <details class="timeline" id="timeline" open>
-      <summary><span class="timeline-title"><i data-icon="timeline"></i><span id="timeline-label">Year-by-year timeline</span></span><span class="timeline-tail"><span id="timeline-count"></span><i data-icon="chevron-down"></i></span></summary>
-      <div id="decade-tools"><label class="annual-select" for="decade-select">Browse decade <select id="decade-select"></select></label></div>
+      <summary><span class="timeline-title"><i data-icon="timeline"></i><span id="timeline-label">Important events</span></span><span class="timeline-tail"><span id="timeline-count"></span><i data-icon="chevron-down"></i></span></summary>
+      <div id="decade-tools"><label class="annual-select" for="decade-select">Show events from <select id="decade-select"></select></label></div>
       <ol id="timeline-list"></ol>
     </details>
 
@@ -112,7 +112,7 @@
   </dialog>
   <dialog id="method-dialog" aria-labelledby="method-title" class="dialog method-dialog">
     <div class="dialog-top"><div><div class="eyebrow"><span class="short-line"></span>Methodology</div><h2 id="method-title">Reading a life path</h2></div><button class="close" aria-label="Close methodology" data-close><i data-icon="x"></i></button></div>
-    <p>The chart opens in Year. Select a calendar year to read its events and sources, or browse a decade in the timeline. Open a quarter for a closer look at a three-month period. Age follows the original milestones across a person’s lifetime.</p>
+    <p>The chart opens in Year. Select a calendar year to read its events and sources, or read the full Important events list. Filter the list by decade or select a year to view it on the chart. Open a quarter for a closer look at a three-month period. Age follows the original milestones across a person’s lifetime.</p>
     <dl><dt>0 · Birth and death</dt><dd>The endpoints mark the boundaries of a lifetime. The final zero closes the chart even when a person’s influence continued after death.</dd><dt>100 · A personal peak</dt><dd>Each profile has its own scale. Editors choose a peak and place other milestones relative to it. A score of 100 for one person can mean something quite different for another.</dd><dt>Quarterly scores</dt><dd>A solid dot marks the latest scored event in a quarter. If a quarter has more than one score, the individual entries show each one. A dashed line carries the last dated score forward until another scored event. A year-only score interrupts that line because its quarter is unknown. An empty plot means the collection has no prior score to carry forward. The zero at birth applies only to the birth quarter.</dd>
       <dt>Dates and coverage</dt><dd>Q1 covers January–March, Q2 April–June, Q3 July–September and Q4 October–December. An event dated only to a year appears as a year-level record. Its annual score stays in the lifetime view. For a quarter without a dated entry, the reader shows documented period context or nearby events. A gap reflects what this collection covers.</dd>
       <dt>Year chart</dt><dd>Copper dots mark documented events with an editorial score. Several events can have different scores in the same year. Straight segments connect the recorded scores. Green diamonds mark every year with a documented event, including years whose events have no score. Year-only entries are grouped separately when their quarter is unknown.</dd></dl>

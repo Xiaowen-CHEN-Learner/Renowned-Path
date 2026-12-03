@@ -2,6 +2,7 @@ import { science } from "./catalog/science.js";
 import { publicLife } from "./catalog/public-life.js";
 import { literature } from "./catalog/literature.js";
 import { arts } from "./catalog/arts.js";
+import { warrenBuffett } from "./catalog/warren-buffett.js";
 
 const months = new Intl.DateTimeFormat("en", {month:"long",timeZone:"UTC"});
 function writtenDate(value) {
@@ -39,7 +40,7 @@ function makeProfile(record) {
     if (!note && when.length>4) event.text = name+" "+verb+(when.length===10?" on ":" in ")+writtenDate(when)+".";
   }
   const peak = events.find(e=>e.score===100);
-  return {id,name,role,summary,category,events,metric:metrics[category],openingYear:peak.year,peak,
+  return {id,name,role,summary,category,events,metric:record.metric || metrics[category],openingYear:peak.year,peak,
     aliases:record.aliases || "", bornApprox:record.bornApprox===true};
 }
-export const additionalProfiles = [...science,...publicLife,...literature,...arts].map(makeProfile);
+export const additionalProfiles = [...science,...publicLife,...literature,...arts,warrenBuffett].map(makeProfile);

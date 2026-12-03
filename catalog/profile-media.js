@@ -1,4 +1,9 @@
 export const birthplaces = {
+  "warren-buffett": {
+    "country": "United States",
+    "place": "Omaha, Nebraska",
+    "source": "https://apnews.com/article/eb3d24dc3a4446eb853d72a21edd84e0"
+  },
   "abraham-lincoln": {
     "country": "United States",
     "place": "Sinking Spring Farm, Kentucky",
@@ -542,6 +547,13 @@ export const birthplaces = {
 };
 
 export const pictures = {
+  "warren-buffett": {
+    "file": "Warren Buffett in 2010 (cropped).jpg",
+    "credit": "The White House, via Wikimedia Commons",
+    "license": "Public domain in the United States",
+    "source": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_in_2010_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
   "abraham-lincoln": {
     "file": "Abraham Lincoln O-77 matte collodion print.jpg",
     "credit": "Alexander Gardner",

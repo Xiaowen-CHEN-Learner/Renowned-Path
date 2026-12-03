@@ -297,13 +297,14 @@ body.quarter-mode .timeline li>button,.timeline .annual-row {grid-template-colum
 .annual-story.linked-story {border-inline-start:3px solid var(--copper); padding-inline-start:9px;}
 .event-panel .annual-story p, .event-panel .annual-context p {font-size:1rem; line-height:1.48;}
 #decade-tools {padding:12px 20px 8px;}
-.timeline .decade-year {grid-template-columns:68px minmax(0,1fr); align-items:baseline; padding:12px 10px; border-radius:3px;}
-.decade-year .year {font-size:1.05rem;}
-.decade-stories {display:grid; gap:5px;}
-.decade-entry {display:grid; grid-template-columns:5.8rem minmax(0,1fr); gap:8px; align-items:baseline; line-height:1.4;}
-.decade-date {font:.875rem var(--mono); color:#566858;}
-.decade-title {font-size:1rem;}
-.decade-empty {padding:13px 8px; color:var(--muted); font-size:.94rem;}
+.history-group {display:grid;grid-template-columns:5rem minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--border);}
+.timeline .history-group > .history-year {display:block;width:fit-content;height:fit-content;padding:5px 9px;border:1px solid #bbc8b6;border-radius:4px;color:#694326;font:600 .96rem var(--mono);}
+.timeline .history-events {padding:0;}
+.history-entry + .history-entry {margin-top:18px;}
+.history-date {font:.78rem var(--mono);color:var(--muted);}
+.history-title {margin:3px 0;font:1.2rem/1.25 var(--serif);}
+.history-text {max-width:82ch;line-height:1.5;}
+.history-source {display:inline-block;margin-top:4px;font-size:.85rem;color:#375746;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;}
 @media(min-width:721px){
   .year-mode #annual-stories {position:absolute; top:60px; bottom:5px; left:clamp(18px,1.9vw,30px); right:10px; padding-right:13px; overflow-y:auto; scrollbar-gutter:stable; scrollbar-color:#b9c5b4 transparent;}
 }
@@ -313,8 +314,7 @@ body.quarter-mode .timeline li>button,.timeline .annual-row {grid-template-colum
 @media(max-width:500px){
   .annual-controls {align-items:flex-start; gap:9px;}
   .year-jumps {gap:4px;}
-  .timeline .decade-year {grid-template-columns:44px minmax(0,1fr); gap:8px; padding:10px 5px;}
-  .decade-entry {grid-template-columns:4.35rem minmax(0,1fr); gap:4px;}
-  .year-mode .timeline ol {padding-inline:10px;}
+  .history-group {grid-template-columns:minmax(0,1fr);gap:8px;}
+  .year-mode #timeline-list {padding-inline:12px;}
   #decade-tools {padding-inline:14px;}
 }

@@ -79,7 +79,8 @@ export function showQuarter(h,key,choose) {
     }
   }
   for (const entry of rec.annual){
-    nodes.push(contextBlock("Year-level record · quarter unknown",entry.title,entry.text+" Annual editorial score: "+entry.score+"/100.",entry));
+    const score = Number.isInteger(entry.score) ? " Annual editorial score: " + entry.score + "/100." : "";
+    nodes.push(contextBlock("Year-level record · quarter unknown",entry.title,entry.text + score,entry));
   }
   panel.replaceChildren(...nodes);
   for(const [id,dest,title] of [["prior-dated",rec.before,"Previous"],["following-dated",rec.after,"Next"]]){
